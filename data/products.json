@@ -1,0 +1,354 @@
+[
+  {
+    "id": 1,
+    "name": "Chronograph Elite",
+    "category": "Dress",
+    "price": 4500,
+    "stock": 6,
+    "description": "A 42mm steel dress watch with a sapphire crystal and automatic movement.",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "dial": "#1c2541",
+    "compareAt": 5300,
+    "badge": "New"
+  },
+  {
+    "id": 2,
+    "name": "Harbor Diver",
+    "category": "Sport",
+    "price": 3800,
+    "stock": 4,
+    "description": "Water-resistant to 200m with a rotating bezel and bright markers.",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        }
+      ]
+    },
+    "dial": "#0b4f6c",
+    "compareAt": 4500
+  },
+  {
+    "id": 3,
+    "name": "Field Classic",
+    "category": "Field",
+    "price": 2900,
+    "stock": 12,
+    "description": "A simple, readable 38mm watch built for everyday wear.",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "dial": "#f1ece0",
+    "compareAt": 3400
+  },
+  {
+    "id": 4,
+    "name": "Aurora Moonphase",
+    "category": "Dress",
+    "price": 6200,
+    "stock": 4,
+    "description": "A 40mm moonphase dress watch that tracks the lunar cycle on a deep midnight dial.",
+    "dial": "#14213d",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "compareAt": 7300,
+    "badge": "New"
+  },
+  {
+    "id": 5,
+    "name": "Trail Ranger",
+    "category": "Field",
+    "price": 3300,
+    "stock": 9,
+    "description": "A rugged 41mm field watch with luminous markers and a scratch-resistant crystal.",
+    "dial": "#5a4a32",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "compareAt": 3900
+  },
+  {
+    "id": 6,
+    "name": "Abyss 300",
+    "category": "Sport",
+    "price": 5200,
+    "stock": 3,
+    "description": "A 300m water-resistant diver with a unidirectional bezel and a deep ocean dial.",
+    "dial": "#0a3d62",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "compareAt": 6100,
+    "badge": "New"
+  },
+  {
+    "id": 7,
+    "name": "Slim Graphite",
+    "category": "Dress",
+    "price": 3900,
+    "stock": 7,
+    "description": "An ultra-thin 38mm watch with a brushed graphite dial. Quiet and elegant.",
+    "dial": "#2d3139",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "compareAt": 4600
+  },
+  {
+    "id": 8,
+    "name": "Pilot Mk II",
+    "category": "Field",
+    "price": 4100,
+    "stock": 7,
+    "description": "A 43mm aviator-style watch with a high-contrast black dial for easy reading.",
+    "dial": "#1b1b1b",
+    "options": {
+      "Case": [
+        {
+          "name": "Steel",
+          "color": "#c4c8cc",
+          "extra": 0
+        },
+        {
+          "name": "Gold",
+          "color": "#e5b800",
+          "extra": 800
+        },
+        {
+          "name": "Black",
+          "color": "#1c1c1c",
+          "extra": 300
+        }
+      ],
+      "Strap": [
+        {
+          "name": "Leather",
+          "color": "#7a4a2b",
+          "extra": 0
+        },
+        {
+          "name": "Metal",
+          "color": "#9aa0a6",
+          "extra": 400
+        },
+        {
+          "name": "Rubber",
+          "color": "#2b3a55",
+          "extra": -200
+        }
+      ]
+    },
+    "compareAt": 4800,
+    "badge": "New"
+  }
+]

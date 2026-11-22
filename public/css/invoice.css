@@ -1,0 +1,192 @@
+/* invoice.css - the printable invoice page. The @media print block hides the buttons. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #efefec;
+  color: #111;
+  font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+}
+.actions {
+  max-width: 820px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.back {
+  color: #111;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  padding: 11px 24px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sheet {
+  max-width: 820px;
+  margin: 16px auto 40px;
+  background: #fff;
+  padding: 48px 52px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+  animation: up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.state {
+  text-align: center;
+  color: #666;
+}
+.state.error {
+  color: #c8102e;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  border-bottom: 2px solid #111;
+  padding-bottom: 20px;
+}
+.brand {
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.38em;
+}
+.top h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: right;
+}
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+}
+.meta small {
+  display: block;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+.meta p {
+  margin: 2px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+th,
+td {
+  padding: 11px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e3e3e3;
+}
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #777;
+}
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.opt {
+  color: #777;
+  font-size: 0.85rem;
+}
+.totals {
+  margin: 18px 0 0 auto;
+  width: 300px;
+}
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+.totals .grand {
+  border-top: 2px solid #111;
+  margin-top: 6px;
+  padding-top: 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.status {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 1px solid #111;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.thanks {
+  margin-top: 36px;
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .sheet {
+    padding: 24px 16px;
+  }
+  .meta {
+    grid-template-columns: 1fr;
+  }
+  .totals {
+    width: 100%;
+  }
+  .top {
+    flex-direction: column;
+  }
+  .top h1 {
+    text-align: left;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    margin: 0;
+    max-width: none;
+    padding: 0;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Watches</title>
+    <meta name="description" content="Meridian luxury watches" />
+    <script>
+      // Set the saved theme BEFORE the page paints, so there is no light/dark flash
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+    <link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="strapShade">
+          <stop offset="0" stop-opacity=".4" />
+          <stop offset=".3" stop-opacity="0" />
+          <stop offset=".5" stop-color="#fff" stop-opacity=".18" />
+          <stop offset=".7" stop-opacity="0" />
+          <stop offset="1" stop-opacity=".45" />
+        </linearGradient>
+        <linearGradient id="strapFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-opacity=".5" />
+          <stop offset=".3" stop-opacity="0" />
+          <stop offset=".7" stop-opacity="0" />
+          <stop offset="1" stop-opacity=".5" />
+        </linearGradient>
+        <radialGradient id="caseMetal" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#fff" stop-opacity=".7" />
+          <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-opacity=".5" />
+        </radialGradient>
+        <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".9" />
+          <stop offset=".5" stop-opacity=".35" />
+          <stop offset="1" stop-color="#fff" stop-opacity=".6" />
+        </linearGradient>
+        <radialGradient id="dialShade" cx=".35" cy=".3" r=".9">
+          <stop offset="0" stop-color="#fff" stop-opacity=".2" />
+          <stop offset="1" stop-opacity=".4" />
+        </radialGradient>
+        <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".35" />
+          <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-color="#fff" stop-opacity=".08" />
+        </linearGradient>
+        <filter id="caseShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="300">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".5" />
+        </filter>
+        <filter id="handShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="300">
+          <feDropShadow dx="1" dy="2" stdDeviation="1.2" flood-opacity=".5" />
+        </filter>
+        <linearGradient id="metalBand" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-opacity=".4" />
+          <stop offset=".18" stop-color="#fff" stop-opacity=".55" />
+          <stop offset=".38" stop-opacity=".08" />
+          <stop offset=".55" stop-color="#fff" stop-opacity=".35" />
+          <stop offset=".78" stop-opacity=".22" />
+          <stop offset="1" stop-opacity=".5" />
+        </linearGradient>
+        <linearGradient id="linkShade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-opacity=".35" />
+          <stop offset=".3" stop-color="#fff" stop-opacity=".35" />
+          <stop offset=".5" stop-opacity="0" />
+          <stop offset=".72" stop-color="#fff" stop-opacity=".3" />
+          <stop offset="1" stop-opacity=".4" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div id="loader">
+      <div class="ld-icon" id="loaderIcon"></div>
+      <b>MERIDIAN</b>
+      <div class="ld-bar"><i></i></div>
+    </div>
+    <div id="progress"></div>
+    <div id="cursor"></div>
+    <div class="promo" id="promo">
+      <span
+        >Free delivery over &#8377;5,000 &middot; 2-year warranty on every watch &middot; Use code MERIDIAN10 for 10%
+        off</span
+      ><button id="promoClose" aria-label="Close">&times;</button>
+    </div>
+
+    <header id="top">
+      <div class="logo" id="logo">MERIDIAN</div>
+      <nav class="l">
+        <button id="navNew">New</button><button data-cat="Dress">Dress</button><button data-cat="Sport">Sport</button
+        ><button data-cat="Field">Field</button><button id="navShop">Watches</button>
+      </nav>
+      <nav class="r">
+        <button id="navSearch" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6.500" />
+            <path d="M16 16l5 5" />
+          </svg>
+        </button>
+        <button id="navTheme" aria-label="Switch light / dark theme">
+          <svg viewBox="0 0 24 24">
+            <circle class="sun" cx="12" cy="12" r="4.200" />
+            <path
+              class="rays"
+              d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500"
+            />
+          </svg>
+        </button>
+        <button id="navWish" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z" /></svg
+          ><i id="wishCount">0</i>
+        </button>
+        <button id="navCart" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" /></svg><i id="cartCount">0</i>
+        </button>
+        <div class="user-wrap">
+          <button id="navUser" class="user-btn" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8.500" r="3.800" />
+              <path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6" /></svg
+            ><span id="navUserName">Login</span>
+          </button>
+          <div class="user-menu" id="userMenu" hidden>
+            <button id="menuOrders">My Orders</button>
+            <button id="menuAdmin" hidden>Admin dashboard</button>
+            <button id="menuLogout">Logout</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. Shop page -->
+      <section id="shop">
+        <div class="story" id="hero">
+          <div class="story-pin">
+            <div class="story-text">
+              <div class="intro" id="storyIntro">
+                <h1>Built for Those Who Lead</h1>
+                <p>A luxury timepiece crafted with precision, strength, and refined design.</p>
+                <a class="btn-light" href="#classics" id="shopNow">Shop Now</a>
+              </div>
+              <div class="cap" data-a=".10" data-b=".30">
+                <small>01 / Crystal</small>
+                <h2>Sapphire crystal &amp; hands</h2>
+                <p>
+                  Scratch-resistant glass and luminous hands sit on top of everything else. Keep scrolling and watch
+                  them lift away.
+                </p>
+              </div>
+              <div class="cap" data-a=".30" data-b=".48">
+                <small>02 / Case</small>
+                <h2>Steel bezel</h2>
+                <p>
+                  Eight screws hold a brushed-steel bezel that locks the crystal, the dial and the movement into one
+                  water-resistant case.
+                </p>
+              </div>
+              <div class="cap" data-a=".48" data-b=".66">
+                <small>03 / Dial</small>
+                <h2>Sunburst dial</h2>
+                <p>A hand-finished blue dial with applied numerals. Under it, the real machine is waiting.</p>
+              </div>
+              <div class="cap" data-a=".66" data-b=".84">
+                <small>04 / Rotor</small>
+                <h2>Automatic rotor</h2>
+                <p>
+                  A weighted gold rotor swings with every movement of your wrist and winds the mainspring. No battery
+                  needed.
+                </p>
+              </div>
+              <div class="cap" data-a=".84" data-b="1.01">
+                <small>05 / Movement</small>
+                <h2>Gears &amp; balance wheel</h2>
+                <p>
+                  Dozens of tiny gears pass the energy on to the balance wheel, which beats with a hairspring to keep
+                  exact time.
+                </p>
+              </div>
+            </div>
+            <div class="hero-watch" id="heroWatch"></div>
+            <div class="scroll-hint" id="scrollHint"><i></i>Scroll to open the watch</div>
+            <div class="story-bar"><i id="storyBar"></i></div>
+          </div>
+        </div>
+        <div class="wrap" id="arrivalsBox">
+          <h2 class="title rv">New Arrivals</h2>
+          <div class="grid" id="arrivalsGrid"></div>
+          <div class="banner green rv">
+            <div>
+              <h3>Refined for You</h3>
+              <p>A refined timepiece crafted for elegance, grace and everyday sophistication.</p>
+            </div>
+            <span id="banA"></span>
+          </div>
+          <div class="banner wine rv">
+            <div>
+              <h3 class="brand">MERIDIAN</h3>
+              <p>
+                Enter the world of micro-precision. From diving watches to vintage styles, there is a watch to suit
+                everyone.
+              </p>
+            </div>
+            <span id="banB"></span>
+          </div>
+          <div class="tiles">
+            <button class="tile rv" data-cat="Dress"><span>Dress Collection</span></button>
+            <button class="tile rv" data-cat="Sport"><span>Sport Collection</span></button>
+            <button class="tile rv" data-cat="Field"><span>Field Collection</span></button>
+          </div>
+        </div>
+
+        <div class="wrap" id="classics">
+          <h2 class="title" id="classicsTitle">Explore Our Classics</h2>
+          <div class="filters">
+            <div class="search-wrap">
+              <input
+                id="searchInput"
+                placeholder="Search watches  ( press / )"
+                autocomplete="off"
+                aria-label="Search"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="suggest"
+                maxlength="50"
+              />
+              <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+            </div>
+            <select id="categorySelect" aria-label="Category">
+              <option value="">All categories</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort">
+              <option value="">Featured</option>
+              <option value="asc">Price: low to high</option>
+              <option value="desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+              <option value="newest">Newest</option>
+              <option value="name">Name A-Z</option>
+            </select>
+            <div class="price-filter" aria-label="Price range">
+              <span id="priceLabel" class="small">Price</span>
+              <div class="range-wrap">
+                <div class="range-track"><i id="rangeFill"></i></div>
+                <input type="range" id="minPrice" aria-label="Minimum price" step="100" />
+                <input type="range" id="maxPrice" aria-label="Maximum price" step="100" />
+              </div>
+            </div>
+            <button class="chip" id="resetFilters" type="button">Reset</button>
+          </div>
+          <p id="resultsInfo" class="muted small center"></p>
+          <div class="grid" id="productGrid"></div>
+          <p id="noResults" class="muted center" hidden>No watches match your search.</p>
+          <p id="shopError" class="message center" role="alert" hidden></p>
+          <div class="pager" id="pager"></div>
+        </div>
+
+        <div class="wrap recent" id="recentShop" hidden>
+          <h2 class="title small rv">Recently viewed</h2>
+          <div class="recent-row"></div>
+        </div>
+
+        <div class="craft wrap">
+          <h2 class="title rv">Craftsmanship</h2>
+          <div class="craft-row">
+            <div class="rv">
+              <i class="orb" data-icon="gear"></i>
+              <h3>Automatic movement</h3>
+              <p>A self-winding mechanical heart. No battery, only the motion of your wrist.</p>
+            </div>
+            <div class="rv">
+              <i class="orb" data-icon="balance"></i>
+              <h3>Balance wheel</h3>
+              <p>Oscillates at a constant frequency for precise, stable timekeeping.</p>
+            </div>
+            <div class="rv">
+              <i class="orb steel" data-icon="steel"></i>
+              <h3>Stainless steel</h3>
+              <p>Corrosion-resistant and built to last, with a polished or brushed finish.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Product page -->
+      <section id="product" hidden>
+        <div class="wrap">
+          <p class="crumbs"><button id="backButton">Home</button> / <span id="crumbName"></span></p>
+          <div class="detail">
+            <div>
+              <div class="stage big" id="productStage"></div>
+              <div class="thumbs" id="thumbs"></div>
+              <p class="muted small drag-hint">
+                Drag the watch to turn it &middot; use &larr; &rarr; to change the view
+              </p>
+            </div>
+            <div class="info">
+              <p class="muted" id="productCategory"></p>
+              <h1 id="productName" class="product-name"></h1>
+              <div class="rating-line" id="productRating"></div>
+              <div class="price" id="productPrice"></div>
+              <p class="muted small">Tax included. Free delivery over &#8377;5,000.</p>
+              <p id="productDescription"></p>
+              <div id="productOptions"></div>
+              <div class="buy-row">
+                <div class="stepper">
+                  <button id="qtyMinus" aria-label="Less">&minus;</button><span id="qtyVal">1</span
+                  ><button id="qtyPlus" aria-label="More">+</button>
+                </div>
+                <span id="productStock" class="stock-badge"></span>
+              </div>
+              <button class="btn-outline btn-fx" id="addToCartButton">
+                <span class="lbl">Add to cart</span><i class="spin-ic"></i
+                ><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+              </button>
+              <button class="btn-primary" id="buyNowButton">Buy now</button>
+              <button class="chip wide" id="compareButton" type="button">+ Add to compare</button>
+              <details>
+                <summary>About this product</summary>
+                <p>
+                  Each Meridian watch is assembled by hand, regulated for accuracy and tested for water resistance
+                  before it leaves the workshop.
+                </p>
+              </details>
+              <details>
+                <summary>Material &amp; care</summary>
+                <p>
+                  Sapphire crystal and a stainless case. Wipe with a soft cloth and avoid strong magnets and extreme
+                  heat.
+                </p>
+              </details>
+              <details>
+                <summary>Shipping &amp; returns</summary>
+                <p>
+                  Free insured delivery on orders above &#8377;5,000. Return unworn watches within 14 days for a full
+                  refund.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="strip">
+          <div>
+            <span>Home delivery on every order</span><span>24 hours a day, 7 days a week</span><span>Pay securely</span
+            ><span>Home delivery on every order</span><span>24 hours a day, 7 days a week</span
+            ><span>Pay securely</span>
+          </div>
+        </div>
+
+        <div class="wrap" id="reviewsBox">
+          <h2 class="title left rv">Reviews &amp; ratings</h2>
+          <div class="reviews">
+            <div class="review-summary" id="reviewSummary"></div>
+            <div>
+              <div id="reviewFormBox"></div>
+              <div id="reviewList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <h2 class="title">Similar Products</h2>
+          <div class="grid" id="similarGrid"></div>
+        </div>
+        <div class="wrap recent" id="recentProduct" hidden>
+          <h2 class="title small">Recently viewed</h2>
+          <div class="recent-row"></div>
+        </div>
+      </section>
+
+      <!-- 3. Cart + checkout page -->
+      <section id="cart" hidden>
+        <div class="wrap cart-wrap">
+          <h2 class="title left">Your cart</h2>
+          <ol class="steps" id="steps">
+            <i class="steps-line"><i id="stepsFill"></i></i>
+            <li data-step="1" class="on"><b>1</b><span>Details</span></li>
+            <li data-step="2"><b>2</b><span>Review</span></li>
+            <li data-step="3"><b>3</b><span>Confirmed</span></li>
+          </ol>
+
+          <div id="stepDetails">
+            <div class="ship-bar" id="shipBar">
+              <p id="shipText"></p>
+              <div class="bar"><i id="shipFill"></i></div>
+            </div>
+            <div id="cartItems"></div>
+            <div class="coupon" id="couponBox">
+              <input
+                id="couponInput"
+                placeholder="Coupon code (try MERIDIAN10)"
+                aria-label="Coupon code"
+                maxlength="30"
+                autocomplete="off"
+              />
+              <button class="chip" id="couponApply" type="button">Apply</button>
+            </div>
+            <p class="message" id="couponMsg" role="status"></p>
+            <div class="summary" id="summary" hidden>
+              <div class="srow"><span>Subtotal</span><b id="sumSub">0</b></div>
+              <div class="srow" id="sumDiscRow" hidden>
+                <span id="sumDiscLabel">Discount</span><b id="sumDisc">0</b>
+              </div>
+              <div class="srow"><span>Delivery</span><b id="sumShip">0</b></div>
+              <div class="srow total"><span>Total</span><b id="sumTotal">0</b></div>
+            </div>
+            <form class="checkout-form" id="checkoutForm" novalidate>
+              <div class="field">
+                <input id="customerName" placeholder=" " autocomplete="name" maxlength="60" /><label for="customerName"
+                  >Full name</label
+                ><i class="tick"></i><small class="err"></small>
+              </div>
+              <div class="field">
+                <input id="customerPhone" placeholder=" " autocomplete="tel" inputmode="tel" maxlength="15" /><label
+                  for="customerPhone"
+                  >Phone (optional)</label
+                ><i class="tick"></i><small class="err"></small>
+              </div>
+              <div class="field">
+                <textarea
+                  id="customerAddress"
+                  rows="3"
+                  placeholder=" "
+                  autocomplete="street-address"
+                  maxlength="300"
+                ></textarea
+                ><label for="customerAddress">Delivery address</label><i class="tick"></i><small class="err"></small>
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="saveAddress" checked /> Save this address to my account</label
+              >
+              <button class="btn-primary" type="submit" id="toReview">Continue to review</button>
+            </form>
+            <p class="message" id="message" role="alert"></p>
+          </div>
+
+          <div id="stepReview" hidden></div>
+          <div id="stepDone" hidden></div>
+        </div>
+      </section>
+
+      <!-- 4. My orders -->
+      <section id="orders" hidden>
+        <div class="wrap cart-wrap">
+          <h2 class="title left">My Orders</h2>
+          <div id="ordersList"></div>
+        </div>
+      </section>
+
+      <!-- 5. Admin dashboard (admin role only) -->
+      <section id="admin" hidden>
+        <div class="wrap">
+          <h2 class="title left">Admin dashboard</h2>
+          <div class="tabs" id="adminTabs">
+            <button data-tab="overview" class="on">Overview</button><button data-tab="watches">Watches</button
+            ><button data-tab="orders">Orders</button><button data-tab="coupons">Coupons</button>
+            <i class="tab-ink" id="tabInk"></i>
+          </div>
+          <div id="adminBody"></div>
+        </div>
+      </section>
+
+      <!-- 6. Compare -->
+      <section id="compare" hidden>
+        <div class="wrap">
+          <p class="crumbs"><button id="compareBack">Home</button> / Compare</p>
+          <h2 class="title left">Compare watches</h2>
+          <div id="compareBody"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <h4>Stay connected</h4>
+          <p class="muted">Get news on new collections and exclusive launches.</p>
+          <form id="newsForm">
+            <input id="newsEmail" placeholder="Your email address" aria-label="Email" /><button aria-label="Subscribe">
+              &rarr;
+            </button>
+          </form>
+          <p class="message" id="newsMsg"></p>
+        </div>
+        <div>
+          <h4>Collection</h4>
+          <a data-cat="Dress">Dress</a><a data-cat="Sport">Sport</a><a data-cat="Field">Field</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="muted">Chitkara University<br />care@meridian.store</p>
+        </div>
+      </div>
+      <div class="mark">MERIDIAN</div>
+      <p class="muted copy">&copy; 2026 Meridian. Built with Node.js, Express and NeDB.</p>
+    </footer>
+
+    <!-- ===== overlays ===== -->
+    <div id="scrim"></div>
+
+    <div id="drawer" aria-label="Mini cart" aria-hidden="true">
+      <div class="dr-head">
+        <h3>Your cart</h3>
+        <button id="drawerClose" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="dr-body" id="drawerItems"></div>
+      <div class="dr-foot">
+        <div class="dr-total"><span>Subtotal</span><b id="drawerTotal">&#8377;0</b></div>
+        <button class="btn-primary" id="drawerCheckout">Go to checkout</button>
+      </div>
+    </div>
+
+    <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-label="Login or sign up">
+      <div class="modal-card auth-card">
+        <button class="modal-x" data-close aria-label="Close">&times;</button>
+        <div class="flip" id="authFlip">
+          <form class="face front" id="loginForm" novalidate>
+            <h2>Welcome back</h2>
+            <p class="muted">Log in to see your orders and check out faster.</p>
+            <div class="field">
+              <input id="loginEmail" type="email" placeholder=" " autocomplete="email" /><label for="loginEmail"
+                >Email</label
+              ><i class="tick"></i><small class="err"></small>
+            </div>
+            <div class="field">
+              <input id="loginPassword" type="password" placeholder=" " autocomplete="current-password" /><label
+                for="loginPassword"
+                >Password</label
+              ><button type="button" class="eye" aria-label="Show password"></button><i class="tick"></i
+              ><small class="err"></small>
+            </div>
+            <p class="message form-msg" role="alert"></p>
+            <button class="btn-primary btn-fx" type="submit">
+              <span class="lbl">Log in</span><i class="spin-ic"></i
+              ><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+            </button>
+            <p class="switch muted">
+              New to Meridian? <button type="button" data-flip="signup">Create an account</button>
+            </p>
+          </form>
+          <form class="face back" id="signupForm" novalidate>
+            <h2>Create account</h2>
+            <p class="muted">Takes 10 seconds. Your address is saved for checkout.</p>
+            <div class="field">
+              <input id="signupName" placeholder=" " autocomplete="name" maxlength="60" /><label for="signupName"
+                >Full name</label
+              ><i class="tick"></i><small class="err"></small>
+            </div>
+            <div class="field">
+              <input id="signupEmail" type="email" placeholder=" " autocomplete="email" /><label for="signupEmail"
+                >Email</label
+              ><i class="tick"></i><small class="err"></small>
+            </div>
+            <div class="field">
+              <input id="signupPassword" type="password" placeholder=" " autocomplete="new-password" /><label
+                for="signupPassword"
+                >Password (8+ chars, letter + number)</label
+              ><button type="button" class="eye" aria-label="Show password"></button><i class="tick"></i
+              ><small class="err"></small>
+            </div>
+            <p class="message form-msg" role="alert"></p>
+            <button class="btn-primary btn-fx" type="submit">
+              <span class="lbl">Sign up</span><i class="spin-ic"></i
+              ><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+            </button>
+            <p class="switch muted">Already have an account? <button type="button" data-flip="login">Log in</button></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="quickModal" hidden role="dialog" aria-modal="true" aria-label="Quick view">
+      <div class="modal-card qv-card">
+        <button class="modal-x" data-close aria-label="Close">&times;</button>
+        <div class="stage qv-stage" id="qvStage"></div>
+        <div class="qv-info">
+          <p class="muted" id="qvCat"></p>
+          <h2 id="qvName"></h2>
+          <div class="rating-line" id="qvRating"></div>
+          <div class="price" id="qvPrice"></div>
+          <span class="stock-badge" id="qvStock"></span>
+          <div id="qvOptions"></div>
+          <button class="btn-outline btn-fx" id="qvAdd">
+            <span class="lbl">Add to cart</span><i class="spin-ic"></i
+            ><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+          </button>
+          <button class="chip wide" id="qvMore" type="button">View full details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-label="Watch form"></div>
+
+    <div id="compareTray" aria-live="polite">
+      <div class="tray-items" id="trayItems"></div>
+      <span class="muted small" id="trayHint"></span>
+      <button class="btn-primary" id="trayGo">Compare</button>
+      <button class="chip" id="trayClear" type="button">Clear</button>
+    </div>
+
+    <button id="toTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500" /></svg>
+    </button>
+    <div id="toasts" role="status" aria-live="polite"></div>
+
+    <!-- Order matters: later files use functions from the earlier ones -->
+    <script src="js/utils.js"></script>
+    <script src="js/pricing.js"></script>
+    <script src="js/watch.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

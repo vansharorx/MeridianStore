@@ -1,0 +1,24 @@
+{
+  "name": "meridian-store",
+  "version": "3.0.0",
+  "description": "BEE-II project: Meridian watch store (Express + embedded NeDB database + JWT) with a vanilla JS frontend. Run it with: npm start",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/seed.js",
+    "test": "node --test tests/api.test.js tests/persistence.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@seald-io/nedb": "^4.1.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1"
+  }
+}

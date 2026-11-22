@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoice - Meridian</title>
+    <script>
+      var saved = localStorage.getItem('theme'); // the invoice is always light so it prints well
+      document.documentElement.setAttribute('data-theme', 'light');
+    </script>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/invoice.css" />
+  </head>
+  <body>
+    <div class="actions no-print">
+      <a href="/" class="back">&larr; Back to the shop</a>
+      <button id="printButton" disabled>Print / Save as PDF</button>
+    </div>
+    <main class="sheet" id="sheet">
+      <p class="state" id="state">Loading your invoice&hellip;</p>
+    </main>
+    <script src="js/invoice.js"></script>
+  </body>
+</html>
