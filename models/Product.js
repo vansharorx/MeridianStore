@@ -1,10 +1,7 @@
-
-
 const { defineModel } = require('../db');
 
 const STYLES = ['chrono', 'diver', 'field', 'moon', 'dress', 'pilot'];
 const HEX = /^#[0-9a-fA-F]{6}$/;
-
 
 const option = {
   type: 'object',

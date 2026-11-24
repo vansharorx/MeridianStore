@@ -1,8 +1,3 @@
-
-
-
-
-
 const path = require('path');
 const connectDB = require('../config/db');
 const Product = require('../models/Product');
@@ -11,7 +6,6 @@ const Coupon = require('../models/Coupon');
 const Review = require('../models/Review');
 const Order = require('../models/Order');
 
-
 const OLD_STYLES = { 1: 'chrono', 2: 'diver', 3: 'field', 4: 'moon', 5: 'chrono', 6: 'diver', 7: 'dress', 8: 'pilot' };
 
 async function upsertUser(name, email, password, role, address) {
@@ -19,7 +13,6 @@ async function upsertUser(name, email, password, role, address) {
 }
 
 async function runSeed() {
-
   const oldProducts = require(path.join('..', 'data', 'products.json'));
   await Product.deleteMany({});
   const products = [];
@@ -39,7 +32,6 @@ async function runSeed() {
       })
     );
   }
-
 
   await User.deleteMany({});
   const admin = await upsertUser(
@@ -64,14 +56,12 @@ async function runSeed() {
     'Sector 17, Chandigarh 160017'
   );
 
-
   await Coupon.deleteMany({});
   const inThreeMonths = new Date(Date.now() + 90 * 24 * 3600 * 1000);
   await Coupon.createMany([
     { code: 'MERIDIAN10', type: 'percent', value: 10, minOrder: 0, usageLimit: 100, expiresAt: inThreeMonths },
     { code: 'WELCOME500', type: 'flat', value: 500, minOrder: 3000, usageLimit: 50, expiresAt: inThreeMonths },
   ]);
-
 
   await Review.deleteMany({});
   const byName = (n) => products.find((p) => p.name === n);
@@ -91,7 +81,6 @@ async function runSeed() {
     const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
     await Product.updateOne({ _id: p._id }, { ratingAvg: Math.round(avg * 10) / 10, ratingCount: list.length });
   }
-
 
   await Order.deleteMany({});
   const daysAgo = (n) => new Date(Date.now() - n * 24 * 3600 * 1000);
@@ -141,7 +130,6 @@ async function runSeed() {
 
   return { products: products.length, admin: admin.email };
 }
-
 
 if (require.main === module) {
   connectDB()

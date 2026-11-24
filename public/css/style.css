@@ -173,7 +173,6 @@ nav i.bump,
   box-shadow: 0 12px 26px rgba(255, 255, 255, 0.25);
 }
 
-
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -312,7 +311,6 @@ textarea:focus {
   filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.25));
 }
 
-
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -380,7 +378,6 @@ textarea:focus {
   max-width: 320px;
   margin: 0 auto;
 }
-
 
 .btn-primary,
 .btn-outline {
@@ -469,7 +466,6 @@ textarea:focus {
   margin: 8px 0 18px;
   flex-wrap: wrap;
 }
-
 
 .crumbs {
   font-size: 0.85rem;
@@ -632,7 +628,6 @@ details p {
   opacity: 0.6;
 }
 
-
 .cart-row {
   display: grid;
   grid-template-columns: 84px 1fr auto auto auto;
@@ -679,7 +674,6 @@ form.checkout-form {
 .muted {
   color: var(--muted);
 }
-
 
 footer {
   margin-top: 90px;
@@ -763,7 +757,6 @@ footer {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-
 
 section:not([hidden]) {
   animation: fadeIn 0.5s both;
@@ -976,7 +969,6 @@ section:not([hidden]) {
   }
 }
 
-
 body {
   font-family: 'Jost', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
@@ -1122,7 +1114,6 @@ body.solid header nav i {
   }
 }
 
-
 .banner span {
   width: 210px;
   height: 315px;
@@ -1143,7 +1134,6 @@ body.solid header nav i {
   }
 }
 
-
 @media (min-width: 901px) {
   header {
     background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.2));
@@ -1156,7 +1146,6 @@ body.solid header nav i {
     border-bottom-color: var(--line);
   }
 }
-
 
 .story {
   position: relative;
@@ -1424,7 +1413,6 @@ body.solid header nav i {
   }
 }
 
-
 .orb {
   position: relative;
   display: block;
@@ -1487,7 +1475,6 @@ body.solid header nav i {
     inset 0 0 0 2px rgba(255, 255, 255, 0.7),
     inset 0 8px 18px rgba(0, 0, 0, 0.18);
 }
-
 
 #loader {
   position: fixed;

@@ -1,14 +1,10 @@
-
-
 const Coupon = require('../models/Coupon');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
-
 exports.list = asyncHandler(async (req, res) => {
   res.json(await Coupon.find({}, { sort: { createdAt: -1 } }));
 });
-
 
 exports.create = asyncHandler(async (req, res) => {
   const { code, type, value, minOrder, usageLimit, expiresAt, active } = req.body;
@@ -16,7 +12,6 @@ exports.create = asyncHandler(async (req, res) => {
   const coupon = await Coupon.create({ code, type, value, minOrder, usageLimit, expiresAt, active });
   res.status(201).json(coupon);
 });
-
 
 exports.remove = asyncHandler(async (req, res) => {
   const coupon = await Coupon.findByIdAndDelete(req.params.id);

@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const products = require('../controllers/productController');
 const reviews = require('../controllers/reviewController');
@@ -14,7 +13,6 @@ router.post('/', protect, restrictTo('admin'), v.productRules, validate, product
 router.put('/:id', protect, restrictTo('admin'), v.idParam, v.productRules, validate, products.update);
 router.patch('/:id/stock', protect, restrictTo('admin'), v.idParam, v.stockRules, validate, products.updateStock);
 router.delete('/:id', protect, restrictTo('admin'), v.idParam, validate, products.remove);
-
 
 router.get('/:id/reviews', v.idParam, validate, reviews.list);
 router.post('/:id/reviews', protect, v.idParam, v.reviewRules, validate, reviews.create);

@@ -1,4 +1,3 @@
-
 const { defineModel } = require('../db');
 
 module.exports = defineModel('reviews', {
@@ -10,8 +9,6 @@ module.exports = defineModel('reviews', {
     comment: { type: 'string', required: true, trim: true, minlength: 3, maxlength: 500, label: 'Comment' },
     createdAt: { type: 'date', default: () => new Date() },
   },
-
-
 
   prepare(review) {
     review.reviewKey = review.user + ':' + review.product;

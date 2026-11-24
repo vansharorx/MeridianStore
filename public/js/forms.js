@@ -1,8 +1,3 @@
-
-
-
-
-
 const Rules = {
   name: (v) => (v.trim().length >= 2 && v.trim().length <= 60 ? '' : 'Enter your full name (2-60 characters)'),
   email: (v) => (/^\S+@\S+\.\S+$/.test(v.trim()) ? '' : 'Enter a valid email address'),
@@ -17,7 +12,6 @@ const Rules = {
   comment: (v) => (v.trim().length >= 3 ? '' : 'Write at least 3 characters'),
 };
 
-
 function checkField(input, rule) {
   const box = input.closest('.field');
   const message = rule(input.value);
@@ -30,7 +24,6 @@ function checkField(input, rule) {
   return message === '';
 }
 
-
 function liveValidate(input, rule) {
   input.addEventListener('blur', () => {
     if (input.value !== '' || input.closest('.field').classList.contains('invalid')) checkField(input, rule);
@@ -40,7 +33,6 @@ function liveValidate(input, rule) {
     if (box.classList.contains('invalid') || box.classList.contains('valid')) checkField(input, rule);
   });
 }
-
 
 function validateAll(pairs) {
   let firstBad = null;
@@ -55,12 +47,10 @@ function validateAll(pairs) {
   return true;
 }
 
-
 function resetFields(form) {
   form.querySelectorAll('.field').forEach((f) => f.classList.remove('valid', 'invalid'));
   form.querySelectorAll('.err').forEach((s) => (s.textContent = ''));
 }
-
 
 const EYE =
   '<svg viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -76,7 +66,6 @@ document.querySelectorAll('.eye').forEach((button) => {
     button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   };
 });
-
 
 function formMessage(form, text, ok) {
   const line = form.querySelector('.form-msg');

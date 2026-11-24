@@ -1,6 +1,3 @@
-
-
-
 let reviewData = { reviews: [], ratingAvg: 0, ratingCount: 0 };
 let reviewProductId = null;
 
@@ -22,7 +19,6 @@ async function loadReviews(product) {
     $('reviewList').append(line);
   }
 }
-
 
 function renderReviewSummary() {
   const box = $('reviewSummary');
@@ -59,7 +55,6 @@ function renderReviewList(slideFirst) {
     list.append(item);
   });
 }
-
 
 function renderReviewForm() {
   const box = $('reviewFormBox');
@@ -152,7 +147,6 @@ async function deleteReview(review) {
     toast(err.message, 'error');
   }
 }
-
 
 function applyRatingToProduct(id, summary) {
   const product = findProduct(id);

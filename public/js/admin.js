@@ -1,14 +1,9 @@
-
-
-
-
 let adminTab = 'overview';
 const STYLE_LIST = ['chrono', 'diver', 'field', 'moon', 'dress', 'pilot'];
 
 function isAdmin() {
   return !!(currentUser && currentUser.role === 'admin');
 }
-
 
 function enterAdmin() {
   moveTabInk();
@@ -47,7 +42,6 @@ async function showAdminTab(tab) {
     body.append(make('p', 'message', err.message));
   }
 }
-
 
 async function renderOverview(body) {
   const s = await api('/api/admin/stats');
@@ -135,7 +129,6 @@ function drawBarChart(box, items) {
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart"><line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" class="grid-line"/>${svg}</svg>`;
 }
 
-
 async function renderWatches(body) {
   const data = await api('/api/products?limit=100&sort=newest');
   body.innerHTML =
@@ -171,7 +164,6 @@ async function renderWatches(body) {
     const del = tr.querySelector('.del');
     del.onclick = async () => {
       if (!del.classList.contains('sure')) {
-
         del.classList.add('sure');
         del.textContent = 'Sure?';
         setTimeout(() => {
@@ -196,7 +188,6 @@ async function renderWatches(body) {
   });
   $('addWatch').onclick = () => openWatchForm(null);
 }
-
 
 function openWatchForm(product) {
   const modal = $('adminModal');
@@ -363,7 +354,6 @@ function openWatchForm(product) {
   Fx.openModal(modal, '#wName');
 }
 
-
 async function renderAdminOrders(body) {
   body.innerHTML =
     '<div class="bar-top"><label class="sel inline">Status <select id="orderFilter"><option value="">All</option>' +
@@ -410,7 +400,6 @@ async function renderAdminOrders(body) {
   $('orderFilter').onchange = () => load().catch((err) => toast(err.message, 'error'));
   await load();
 }
-
 
 async function renderCoupons(body) {
   const coupons = await api('/api/coupons');

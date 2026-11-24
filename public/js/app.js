@@ -1,13 +1,9 @@
-
-
-
 let currentView = 'shop';
 let currentProduct = null;
 let selected = {};
 let qty = 1;
 let slide = 0;
 let viewSeq = 0;
-
 
 const reveal = new IntersectionObserver(
   (entries) => {
@@ -24,10 +20,7 @@ function watchReveals() {
   document.querySelectorAll('.rv:not(.in)').forEach((el) => reveal.observe(el));
 }
 
-
 const PAGE_VIEWS = ['shop', 'product', 'cart', 'orders', 'admin', 'compare'];
-
-
 
 async function showView(view, opts) {
   opts = opts || {};
@@ -70,22 +63,17 @@ async function showView(view, opts) {
   setTimeout(() => $(view).classList.remove('view-in'), 700);
 }
 
-
 window.addEventListener('popstate', (e) => {
   const state = e.state || { view: 'shop' };
   if (state.view === 'product' && findProduct(state.id)) openProduct(findProduct(state.id), { push: false });
   else showView(state.view === 'product' ? 'shop' : state.view, { push: false });
 });
 
-
 function updateHeader() {
   const onHero = !$('shop').hidden && !$('hero').hidden && $('hero').getBoundingClientRect().bottom > 90;
   document.body.classList.toggle('solid', !onHero);
   updateStory();
 }
-
-
-
 
 const STEPS = [
   ['L-hands', 0.1, 0.3, -90, 1.1, 0, true],
@@ -118,7 +106,6 @@ function updateStory() {
   $('scrollHint').classList.toggle('off', p > 0.02);
   $('storyBar').style.width = p * 100 + '%';
 }
-
 
 function showStock() {
   const stock = stockInfo(currentProduct);
@@ -156,7 +143,6 @@ async function openProduct(product, opts) {
   await showView('product', opts);
 }
 
-
 function drawStage(mode) {
   $('productStage').innerHTML = stageMarkup(currentProduct, selected, slide, mode);
 }
@@ -177,7 +163,6 @@ function setSlide(view) {
     .querySelectorAll('button')
     .forEach((b, i) => b.classList.toggle('on', i === slide));
 }
-
 
 function drawPrice(animate) {
   const price = getPrice(currentProduct, selected);
@@ -222,7 +207,6 @@ $('qtyPlus').onclick = () => {
   $('qtyVal').textContent = qty;
   popNumber($('qtyVal'));
 };
-
 
 function goHome() {
   resetShopFilters(false);
@@ -273,8 +257,6 @@ $('newsForm').onsubmit = (e) => {
   if (ok) $('newsEmail').value = '';
 };
 
-
-
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !Fx.layers.length) {
@@ -285,8 +267,6 @@ document.addEventListener('keydown', (e) => {
     setSlide(slide + (e.key === 'ArrowRight' ? 1 : -1));
   }
 });
-
-
 
 let frame = 0,
   lastY = 0;
@@ -314,7 +294,6 @@ window.addEventListener(
   },
   { passive: true }
 );
-
 
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const hand = $('cursor');
@@ -364,7 +343,6 @@ mark.innerHTML = [...mark.textContent]
   .join('');
 mark.classList.add('rv');
 document.querySelectorAll('.title').forEach((t) => t.classList.add('rv'));
-
 
 async function start() {
   $('loaderIcon').innerHTML = craftIcon('gear');

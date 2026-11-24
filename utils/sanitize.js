@@ -1,7 +1,3 @@
-
-
-
-
 function cleanText(value) {
   return String(value)
     .replace(/<[^>]*>/g, '')
@@ -10,8 +6,6 @@ function cleanText(value) {
     .replace(/[ \t]+/g, ' ')
     .trim();
 }
-
-
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

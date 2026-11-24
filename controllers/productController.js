@@ -1,11 +1,9 @@
-
 const Product = require('../models/Product');
 const Review = require('../models/Review');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { escapeRegex } = require('../utils/sanitize');
 const { FREE_DELIVERY_ABOVE, SHIPPING_FEE } = require('../config/env');
-
 
 const SORTS = {
   asc: { price: 1 },
@@ -17,12 +15,10 @@ const SORTS = {
   name: { name: 1 },
 };
 
-
 exports.list = asyncHandler(async (req, res) => {
   const { category, minPrice, maxPrice, sort, q, ids } = req.query;
   const page = req.query.page || 1;
   const limit = req.query.limit || 8;
-
 
   const filter = {};
   if (category) filter.category = category;
@@ -44,7 +40,6 @@ exports.list = asyncHandler(async (req, res) => {
   res.json({ products, page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) });
 });
 
-
 exports.meta = asyncHandler(async (req, res) => {
   const categories = (await Product.distinct('category')).sort();
   const cheapest = await Product.findOne({}, { sort: { price: 1 } });
@@ -58,27 +53,22 @@ exports.meta = asyncHandler(async (req, res) => {
   });
 });
 
-
 exports.getOne = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
   if (!product) throw new AppError(404, 'Watch not found');
   res.json(product);
 });
 
-
 exports.create = asyncHandler(async (req, res) => {
   const product = await Product.create(pick(req.body));
   res.status(201).json(product);
 });
 
-
 exports.update = asyncHandler(async (req, res) => {
-
   const product = await Product.findByIdAndUpdate(req.params.id, pick(req.body));
   if (!product) throw new AppError(404, 'Watch not found');
   res.json(product);
 });
-
 
 exports.updateStock = asyncHandler(async (req, res) => {
   const product = await Product.findByIdAndUpdate(req.params.id, { stock: req.body.stock });
@@ -86,14 +76,12 @@ exports.updateStock = asyncHandler(async (req, res) => {
   res.json(product);
 });
 
-
 exports.remove = asyncHandler(async (req, res) => {
   const product = await Product.findByIdAndDelete(req.params.id);
   if (!product) throw new AppError(404, 'Watch not found');
   await Review.deleteMany({ product: product._id });
   res.json({ message: 'Watch deleted' });
 });
-
 
 function pick(body) {
   return {

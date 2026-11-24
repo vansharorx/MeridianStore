@@ -1,11 +1,7 @@
-
-
-
 const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
 const AppError = require('../utils/AppError');
 const { FREE_DELIVERY_ABOVE, SHIPPING_FEE } = require('../config/env');
-
 
 function calculateUnitPrice(product, chosen) {
   let total = product.price;
@@ -16,8 +12,6 @@ function calculateUnitPrice(product, chosen) {
   }
   return total;
 }
-
-
 
 async function findValidCoupon(code, subtotal) {
   const coupon = await Coupon.findOne({ code: String(code).trim().toUpperCase() });
@@ -36,8 +30,6 @@ function calculateDiscount(coupon, subtotal) {
   const amount = coupon.type === 'percent' ? Math.floor((subtotal * coupon.value) / 100) : coupon.value;
   return Math.min(amount, subtotal);
 }
-
-
 
 async function buildQuote(items, couponCode) {
   const ids = [...new Set(items.map((i) => String(i.productId)))];
@@ -62,8 +54,6 @@ async function buildQuote(items, couponCode) {
       price,
     });
   }
-
-
 
   const issues = [];
   for (const [id, qty] of wanted) {

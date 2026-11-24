@@ -1,11 +1,9 @@
-
 const Order = require('../models/Order');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { buildQuote } = require('../services/pricingService');
 const { placeOrder } = require('../services/orderService');
-
 
 async function withUsers(orders) {
   const ids = [...new Set(orders.map((o) => o.user))];
@@ -17,7 +15,6 @@ async function withUsers(orders) {
   }
   return orders;
 }
-
 
 exports.quote = asyncHandler(async (req, res) => {
   const q = await buildQuote(req.body.items, req.body.couponCode);
@@ -33,12 +30,10 @@ exports.quote = asyncHandler(async (req, res) => {
   });
 });
 
-
 exports.create = asyncHandler(async (req, res) => {
   const order = await placeOrder(req.user, req.body);
   res.status(201).json(order);
 });
-
 
 exports.list = asyncHandler(async (req, res) => {
   const filter = req.user.role === 'admin' ? {} : { user: req.user._id };
@@ -46,7 +41,6 @@ exports.list = asyncHandler(async (req, res) => {
   const orders = await Order.find(filter, { sort: { createdAt: -1 }, limit: 200 });
   res.json(await withUsers(orders));
 });
-
 
 exports.getOne = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
@@ -57,7 +51,6 @@ exports.getOne = asyncHandler(async (req, res) => {
   const [withUser] = await withUsers([order]);
   res.json(withUser);
 });
-
 
 exports.updateStatus = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);

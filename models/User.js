@@ -1,4 +1,3 @@
-
 const bcrypt = require('bcryptjs');
 const { defineModel } = require('../db');
 
@@ -18,7 +17,6 @@ module.exports = defineModel('users', {
     user.password = await bcrypt.hash(user.password, 10);
   },
   statics: {
-
     comparePassword: (user, plain) => bcrypt.compare(plain, user.password),
   },
 });

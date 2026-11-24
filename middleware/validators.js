@@ -1,7 +1,3 @@
-
-
-
-
 const { body, param, query } = require('express-validator');
 const { cleanText } = require('../utils/sanitize');
 const Product = require('../models/Product');
@@ -21,10 +17,7 @@ const hex = (field, label) =>
     .matches(/^#[0-9a-fA-F]{6}$/)
     .withMessage(label + ' must be a color like #1c2541');
 
-
-
 const idParam = [param('id').isMongoId().withMessage('Invalid id')];
-
 
 const signupRules = [
   text('name', 'Name', 2, 60),
@@ -61,7 +54,6 @@ const profileRules = [
     .isLength({ max: 300 })
     .withMessage('Address is too long'),
 ];
-
 
 const optionRules = (group) => [
   body('options.' + group)
@@ -116,7 +108,6 @@ const stockRules = [
   body('stock').isInt({ min: 0, max: 100000 }).withMessage('Stock must be a whole number (0 or more)').toInt(),
 ];
 
-
 const productQueryRules = [
   query('page').optional().isInt({ min: 1 }).withMessage('page must be 1 or more').toInt(),
   query('limit').optional().isInt({ min: 1, max: 100 }).withMessage('limit must be 1-100').toInt(),
@@ -148,8 +139,6 @@ const productQueryRules = [
     .matches(/^[0-9a-fA-F]{24}(,[0-9a-fA-F]{24}){0,49}$/)
     .withMessage('ids must be a comma separated list of ids'),
 ];
-
-
 
 const cartItemRules = [
   body('items').isArray({ min: 1, max: 30 }).withMessage('Your cart is empty'),
@@ -204,12 +193,10 @@ const statusRules = [
     .withMessage('Status must be one of: ' + Order.STATUSES.join(', ')),
 ];
 
-
 const reviewRules = [
   body('rating').isInt({ min: 1, max: 5 }).withMessage('Rating must be 1 to 5 stars').toInt(),
   text('comment', 'Comment', 3, 500),
 ];
-
 
 const couponRules = [
   body('code')

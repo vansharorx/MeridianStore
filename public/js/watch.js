@@ -1,20 +1,11 @@
-
-
-
-
-
-
-
 const VIEWS = ['0 0 200 300', '42 92 116 116', '108 100 82 100'];
 const STYLE_NAMES = ['chrono', 'diver', 'field', 'moon', 'dress', 'pilot'];
 const ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-
 
 function watchStyle(product) {
   if (STYLE_NAMES.includes(product.style)) return product.style;
   return { Dress: 'dress', Sport: 'diver', Field: 'field' }[product.category] || 'dress';
 }
-
 
 function clockAngles() {
   const now = new Date();
@@ -24,18 +15,15 @@ function clockAngles() {
   return { h: hours * 30, m: minutes * 6, s: seconds * 6, sec: seconds };
 }
 
-
 function polar(radius, degrees) {
   const rad = (degrees * Math.PI) / 180;
   return [100 + radius * Math.sin(rad), 150 - radius * Math.cos(rad)];
 }
 
-
 function brightness(hex) {
   const n = parseInt(hex.slice(1), 16);
   return (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
 }
-
 
 function strapTexture(kind, top) {
   if (kind !== 'Metal' && kind !== 'Rubber') kind = 'Leather';
@@ -71,7 +59,6 @@ function strapSvg(kind, top) {
           <path d="${shape}" fill="url(#strapShade)" /><path d="${shape}" fill="url(#strapFade)" />`;
 }
 
-
 function lugsSvg() {
   let svg = '';
   for (const [x, y] of [
@@ -85,7 +72,6 @@ function lugsSvg() {
 }
 
 function pushersSvg(style) {
-
   let svg = `<rect class="case" x="163" y="140" width="15" height="20" rx="3" /><rect x="163" y="140" width="15" height="20" rx="3" fill="url(#metalBand)" />
     <path d="M168 141V159M171 141V159M174 141V159" stroke="#000" stroke-opacity=".35" />`;
   if (style === 'chrono') {
@@ -105,7 +91,6 @@ function caseSvg(style) {
       <circle cx="100" cy="150" r="65" fill="url(#caseMetal)" />
       <circle cx="100" cy="150" r="63.5" fill="none" stroke="url(#bevel)" stroke-width="1.6" />`;
   if (style === 'diver' || style === 'chrono') {
-
     svg += `<circle cx="100" cy="150" r="59" fill="#101216" />
       <circle cx="100" cy="150" r="55.5" fill="none" stroke="#f4f4f0" stroke-opacity=".85" stroke-width="3.4" stroke-dasharray="1 4.8" stroke-dashoffset=".5" />
       <circle cx="100" cy="150" r="59" fill="none" stroke="url(#bevel)" stroke-width="1" />
@@ -115,7 +100,6 @@ function caseSvg(style) {
   }
   return svg + '<circle cx="100" cy="150" r="52" fill="#000" opacity=".6" />';
 }
-
 
 function subdial(x, y, ink, ticks) {
   const hand = polar(7, ticks);
@@ -141,7 +125,6 @@ function dialSvg(style, light) {
       svg += `<text x="${x}" y="${y + 2.8}" text-anchor="middle" font-family="${family}" font-weight="${style === 'pilot' ? 700 : 400}" font-size="${style === 'pilot' ? 9.5 : 6.5}" fill="${ink}">${text}</text>`;
     }
   } else {
-
     svg += `<circle cx="100" cy="150" r="41.500" fill="none" stroke="${style === 'diver' ? '#e9f3d8' : ink}" stroke-width="7" stroke-dasharray="2.400 19.330" stroke-dashoffset="1.200" />`;
     if (style === 'field') {
       for (const h of [0, 3, 6, 9]) {
@@ -167,9 +150,6 @@ function dialSvg(style, light) {
   return svg;
 }
 
-
-
-
 function handsSvg(light) {
   const hand = light ? '#16181d' : '#f6f6f0';
   const edge = light ? '#fff' : '#000';
@@ -186,8 +166,6 @@ function handsSvg(light) {
         <circle cx="100" cy="150" r="1.100" fill="#e4572e" />
       </g>`;
 }
-
-
 
 function watchSVG(product, choices, view) {
   const caseColor = findOption(product, choices, 'Case').color;
@@ -212,16 +190,12 @@ function watchSVG(product, choices, view) {
     </svg>`;
 }
 
-
-
-
 function heroWatchSVG() {
   const P = (r, deg) => {
     const a = (deg * Math.PI) / 180;
     return [(200 + r * Math.sin(a)).toFixed(1), (200 - r * Math.cos(a)).toFixed(1)];
   };
   const oct = (r) => Array.from({ length: 8 }, (_, k) => P(r, 22.5 + k * 45).join(',')).join(' ');
-
 
   let links = '';
   for (let y = -110; y < 620; y += 52) {
@@ -235,7 +209,6 @@ function heroWatchSVG() {
         links += `<rect x="${x + 6}" y="${y + 4}" width="${w - 12}" height="14" rx="6" fill="#fff" opacity=".28" />`;
     }
   }
-
 
   const gear = (cx, cy, r, teeth, speed, fill) => {
     let d = '';
@@ -259,7 +232,6 @@ function heroWatchSVG() {
       <circle cx="${cx}" cy="${cy}" r="3" fill="#c4213a" stroke="#f1d27a" stroke-width="1.400" /></g>`;
   };
 
-
   let spiral = '';
   for (let i = 0; i <= 160; i++) {
     const a = (i / 160) * 10 * Math.PI,
@@ -270,7 +242,6 @@ function heroWatchSVG() {
   for (let k = 0; k < 3; k++)
     spokes += `<path d="M262 240L${(262 + 33 * Math.cos((k * 120 * Math.PI) / 180)).toFixed(1)} ${(240 + 33 * Math.sin((k * 120 * Math.PI) / 180)).toFixed(1)}" stroke="#e0b25a" stroke-width="3" />`;
   const balance = `<g class="balance"><circle cx="262" cy="240" r="33" fill="none" stroke="#e0b25a" stroke-width="5" /><circle cx="262" cy="240" r="33" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" />${spokes}<path d="${spiral}" fill="none" stroke="#cfd5de" stroke-width="1" /><circle cx="262" cy="240" r="4" fill="#c4213a" stroke="#f1d27a" stroke-width="1.400" /></g>`;
-
 
   const bridge = (a, b) => {
     const s = P(106, a),
@@ -356,7 +327,6 @@ function heroWatchSVG() {
       </g>
     </svg>`;
 }
-
 
 function craftIcon(kind) {
   const defs =

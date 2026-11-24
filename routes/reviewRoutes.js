@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const reviews = require('../controllers/reviewController');
 const { protect } = require('../middleware/auth');

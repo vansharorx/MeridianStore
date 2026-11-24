@@ -1,9 +1,7 @@
-
 const Review = require('../models/Review');
 const Product = require('../models/Product');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
-
 
 async function refreshRating(productId) {
   const reviews = await Review.find({ product: productId });
@@ -14,7 +12,6 @@ async function refreshRating(productId) {
   return { ratingAvg: avg, ratingCount: count };
 }
 
-
 exports.list = asyncHandler(async (req, res) => {
   const reviews = await Review.find({ product: req.params.id }, { sort: { createdAt: -1 } });
   const product = await Product.findById(req.params.id);
@@ -22,11 +19,9 @@ exports.list = asyncHandler(async (req, res) => {
   res.json({ reviews, ratingAvg: product.ratingAvg, ratingCount: product.ratingCount });
 });
 
-
 exports.create = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
   if (!product) throw new AppError(404, 'Watch not found');
-
 
   if (await Review.findOne({ user: req.user._id, product: product._id })) {
     throw new AppError(409, 'You have already reviewed this watch');
@@ -41,7 +36,6 @@ exports.create = asyncHandler(async (req, res) => {
   const summary = await refreshRating(product._id);
   res.status(201).json({ review, ...summary });
 });
-
 
 exports.remove = asyncHandler(async (req, res) => {
   const review = await Review.findById(req.params.id);

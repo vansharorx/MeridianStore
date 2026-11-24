@@ -1,4 +1,3 @@
-
 const { defineModel } = require('../db');
 
 module.exports = defineModel('coupons', {

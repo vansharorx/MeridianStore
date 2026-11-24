@@ -1,6 +1,3 @@
-
-
-
 let currentUser = null;
 let afterLogin = null;
 
@@ -16,14 +13,12 @@ function clearSession() {
   updateNavUser();
 }
 
-
 function handleExpiredSession() {
   if (!currentUser) return;
   clearSession();
   toast('Your session expired. Please log in again.', 'error');
   if (['orders', 'admin'].includes(currentView)) showView('shop');
 }
-
 
 async function loadSession() {
   if (!localStorage.getItem('meridian_token')) return;
@@ -36,7 +31,6 @@ async function loadSession() {
   updateNavUser();
 }
 
-
 function updateNavUser() {
   const name = currentUser ? currentUser.name.split(' ')[0] : 'Login';
   $('navUserName').textContent = currentUser ? 'Hi, ' + name : 'Login';
@@ -46,7 +40,6 @@ function updateNavUser() {
 
   if (typeof prefillCheckout === 'function') prefillCheckout();
 }
-
 
 function closeUserMenu() {
   $('userMenu').classList.remove('open');
@@ -84,14 +77,11 @@ async function logout() {
   closeUserMenu();
   try {
     await api('/api/auth/logout', { method: 'POST' });
-  } catch (err) {
-
-  }
+  } catch (err) {}
   clearSession();
   toast('You are logged out');
   if (['orders', 'admin'].includes(currentView)) showView('shop');
 }
-
 
 function requireLogin(callback) {
   if (currentUser) return true;
@@ -99,13 +89,11 @@ function requireLogin(callback) {
   return false;
 }
 
-
 function openAuth(mode, callback) {
   afterLogin = callback || null;
   flipAuth(mode, true);
   Fx.openModal($('authModal'), mode === 'signup' ? '#signupName' : '#loginEmail');
 }
-
 
 function flipAuth(mode, instant) {
   const flip = $('authFlip');
@@ -120,13 +108,11 @@ function flipAuth(mode, instant) {
 }
 document.querySelectorAll('[data-flip]').forEach((b) => (b.onclick = () => flipAuth(b.dataset.flip)));
 
-
 liveValidate($('loginEmail'), Rules.email);
 liveValidate($('loginPassword'), Rules.loginPassword);
 liveValidate($('signupName'), Rules.name);
 liveValidate($('signupEmail'), Rules.email);
 liveValidate($('signupPassword'), Rules.password);
-
 
 async function submitAuth(form, url, body) {
   const button = form.querySelector('button[type="submit"]');

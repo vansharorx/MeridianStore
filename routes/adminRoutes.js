@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const admin = require('../controllers/adminController');
 const { protect, restrictTo } = require('../middleware/auth');

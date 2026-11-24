@@ -1,4 +1,3 @@
-
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 const User = require('../models/User');
@@ -6,14 +5,11 @@ const asyncHandler = require('../utils/asyncHandler');
 
 const LOW_STOCK_LIMIT = 3;
 
-
 exports.stats = asyncHandler(async (req, res) => {
   const orders = await Order.find();
   const products = await Product.find();
 
-
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
-
 
   const sold = {};
   for (const order of orders) {
@@ -22,7 +18,6 @@ exports.stats = asyncHandler(async (req, res) => {
   const ranking = Object.entries(sold)
     .map(([name, units]) => ({ name, units }))
     .sort((a, b) => b.units - a.units);
-
 
   const days = [];
   for (let i = 6; i >= 0; i--) {

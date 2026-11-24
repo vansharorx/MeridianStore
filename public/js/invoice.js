@@ -1,5 +1,3 @@
-
-
 const params = new URLSearchParams(location.search);
 const orderId = params.get('id');
 const sheet = document.getElementById('sheet');

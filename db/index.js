@@ -108,7 +108,6 @@ function defineModel(name, def) {
     ds: null,
   };
 
-
   function wrap(raw) {
     if (!raw) return null;
     Object.defineProperty(raw, 'toJSON', {
@@ -126,7 +125,6 @@ function defineModel(name, def) {
     if (!model.ds) throw new Error('Database is not open yet. Call connect() first.');
     return model.ds;
   };
-
 
   const rethrow = (err) => {
     if (err && err.errorType === 'uniqueViolated') err.code = 11000;

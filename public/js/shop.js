@@ -1,12 +1,8 @@
-
-
-
 let catalog = [];
 let wish = JSON.parse(localStorage.getItem('wish') || '[]');
 let recent = JSON.parse(localStorage.getItem('recent') || '[]');
 let priceBounds = { min: 0, max: 0 };
 let shopSeq = 0;
-
 
 const shop = { q: '', category: '', sort: '', minPrice: null, maxPrice: null, page: 1, limit: 4, wishOnly: false };
 
@@ -16,7 +12,6 @@ const HEART =
 function findProduct(id) {
   return catalog.find((p) => p.id === id);
 }
-
 
 async function loadCatalog() {
   const data = await api('/api/products?limit=100');
@@ -38,7 +33,6 @@ function renderArrivals() {
   );
 }
 
-
 async function loadMeta() {
   const meta = await api('/api/products/meta');
   $('categorySelect').innerHTML = '<option value="">All categories</option>';
@@ -50,7 +44,6 @@ async function loadMeta() {
   }
   resetPriceSlider();
 }
-
 
 async function initCatalog() {
   document.querySelectorAll('.orb').forEach((orb) => (orb.innerHTML = craftIcon(orb.dataset.icon)));
@@ -74,7 +67,6 @@ async function initCatalog() {
   }
 }
 
-
 function saveWish() {
   localStorage.setItem('wish', JSON.stringify(wish));
   $('wishCount').textContent = wish.length;
@@ -91,7 +83,6 @@ function toggleWish(id, button) {
   document.querySelectorAll('.heart[data-id="' + id + '"]').forEach((h) => h.classList.toggle('on', at < 0));
   if (shop.wishOnly && currentView === 'shop') loadShop();
 }
-
 
 function makeCard(product, index) {
   const sale = product.compareAt > product.price;
@@ -146,7 +137,6 @@ function fillGrid(id, list) {
   watchReveals();
 }
 
-
 function isPlainShop() {
   return !shop.q && !shop.category && !shop.sort && !shop.wishOnly && shop.minPrice === null && shop.maxPrice === null;
 }
@@ -175,7 +165,6 @@ async function loadShop() {
   $('shopError').hidden = true;
   $('noResults').hidden = true;
   grid.style.minHeight = grid.offsetHeight + 'px';
-
 
   const request =
     shop.wishOnly && wish.length === 0
@@ -226,7 +215,6 @@ async function loadShop() {
   updateHeader();
 }
 
-
 function renderPager(page, pages) {
   const box = $('pager');
   box.innerHTML = '';
@@ -250,7 +238,6 @@ function renderPager(page, pages) {
   box.append(make('span', 'muted small pinfo', 'Page ' + page + ' of ' + pages));
 }
 
-
 function reloadFromStart() {
   shop.page = 1;
   loadShop();
@@ -266,7 +253,6 @@ $('sortSelect').onchange = () => {
 };
 $('resetFilters').onclick = () => resetShopFilters(true);
 
-
 let searchTimer = null;
 $('searchInput').oninput = () => {
   clearTimeout(searchTimer);
@@ -277,7 +263,6 @@ $('searchInput').oninput = () => {
     loadSuggestions(shop.q);
   }, 300);
 };
-
 
 function resetPriceSlider() {
   $('minPrice').value = priceBounds.min;
@@ -327,7 +312,6 @@ function resetShopFilters(reload) {
   closeSuggestions();
   if (reload) loadShop();
 }
-
 
 let suggestIndex = -1;
 let suggestSeq = 0;
@@ -385,8 +369,6 @@ $('searchInput').onkeydown = (e) => {
   }
 };
 
-
-
 function buildOptionPicker(box, product, selected, onPick) {
   box.innerHTML = '';
   for (const group in product.options) {
@@ -412,7 +394,6 @@ function buildOptionPicker(box, product, selected, onPick) {
   }
 }
 
-
 function stageMarkup(product, selected, view, mode) {
   return (
     '<div class="float"><div class="rot' +
@@ -422,9 +403,6 @@ function stageMarkup(product, selected, view, mode) {
     '</div></div>'
   );
 }
-
-
-
 
 function applyOptionToStage(stage, product, selected, group, option, view) {
   const rot = stage.querySelector('.rot');
@@ -450,7 +428,6 @@ function applyOptionToStage(stage, product, selected, group, option, view) {
     fresh.classList.remove('xin');
   }, 520);
 }
-
 
 let qvProduct = null,
   qvSelected = {};
@@ -487,7 +464,6 @@ $('qvMore').onclick = () => {
   Fx.closeModal($('quickModal'));
   openProduct(qvProduct);
 };
-
 
 function pushRecent(id) {
   recent = [id, ...recent.filter((x) => x !== id)].slice(0, 7);

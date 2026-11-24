@@ -1,5 +1,3 @@
-
-
 const STATUS_STEPS = ['Placed', 'Packed', 'Shipped', 'Delivered'];
 
 async function loadOrders() {
@@ -29,7 +27,6 @@ function makeOrderCard(order, index) {
   const card = make('article', 'order rv');
   card.style.setProperty('--i', Math.min(index, 4));
   const current = STATUS_STEPS.indexOf(order.status);
-
 
   const when = {};
   (order.statusHistory || []).forEach((h) => (when[h.status] = h.at));

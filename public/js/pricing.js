@@ -1,8 +1,3 @@
-
-
-
-
-
 function getDefaultOptions(product) {
   const chosen = {};
   for (const group in product.options) {
@@ -10,7 +5,6 @@ function getDefaultOptions(product) {
   }
   return chosen;
 }
-
 
 function findOption(product, choices, group) {
   const list = product.options[group];
@@ -21,7 +15,6 @@ function findOption(product, choices, group) {
   }
   return list[0];
 }
-
 
 function getPrice(product, choices) {
   let total = product.price;

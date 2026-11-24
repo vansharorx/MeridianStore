@@ -1,5 +1,3 @@
-
-
 const { defineModel } = require('../db');
 
 const STATUSES = ['Placed', 'Packed', 'Shipped', 'Delivered'];

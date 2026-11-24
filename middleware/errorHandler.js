@@ -1,7 +1,4 @@
-
-
 const { NODE_ENV } = require('../config/env');
-
 
 function notFound(req, res, next) {
   const error = new Error('Route not found: ' + req.method + ' ' + req.originalUrl);
@@ -14,7 +11,6 @@ function errorHandler(err, req, res, next) {
   let message = err.message;
 
   if (err.name === 'ValidationError') {
-
     status = 400;
     message = Object.values(err.errors)
       .map((e) => e.message)

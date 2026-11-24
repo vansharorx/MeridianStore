@@ -1,12 +1,9 @@
-
-
 let compareIds = JSON.parse(localStorage.getItem('compare') || '[]');
 const MAX_COMPARE = 3;
 
 function saveCompare() {
   localStorage.setItem('compare', JSON.stringify(compareIds));
 }
-
 
 function toggleCompare(product, fromEl) {
   const at = compareIds.indexOf(product.id);
@@ -21,7 +18,6 @@ function toggleCompare(product, fromEl) {
   renderTray(at < 0 ? product.id : null);
   syncCompareButtons();
 }
-
 
 function syncCompareButtons() {
   document.querySelectorAll('.cmp').forEach((b) => b.classList.toggle('on', compareIds.includes(b.dataset.id)));
@@ -61,7 +57,6 @@ $('trayClear').onclick = () => {
 $('compareBack').onclick = () => goHome();
 $('compareButton').onclick = () => toggleCompare(currentProduct, $('productStage'));
 
-
 function renderCompare() {
   const box = $('compareBody');
   const items = compareIds.map(findProduct).filter(Boolean);
@@ -73,7 +68,6 @@ function renderCompare() {
   }
   const lowest = Math.min(...items.map((p) => p.price));
   const bestRating = Math.max(...items.map((p) => p.ratingAvg));
-
 
   const rows = [
     ['Price from', (p) => '<b>' + formatMoney(p.price) + '</b>', (p) => p.price === lowest],
@@ -137,7 +131,6 @@ function renderCompare() {
       })
   );
 }
-
 
 function esc(text) {
   return String(text).replace(

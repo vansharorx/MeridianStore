@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const auth = require('../controllers/authController');
 const { protect } = require('../middleware/auth');

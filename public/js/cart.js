@@ -1,8 +1,3 @@
-
-
-
-
-
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 let couponCode = localStorage.getItem('cartCoupon') || '';
 let lastQuote = null;
@@ -22,14 +17,11 @@ function cartLines() {
   return cart.map((i) => ({ productId: i.productId, options: i.options, qty: i.qty }));
 }
 
-
 function syncCart() {
   cart = cart.filter((item) => findProduct(item.productId));
   for (const item of cart) item.unit = getPrice(findProduct(item.productId), item.options);
   saveCart();
 }
-
-
 
 function addToCart(product, options, qty, srcSvg, noDrawer) {
   qty = qty || 1;
@@ -55,7 +47,6 @@ function addToCart(product, options, qty, srcSvg, noDrawer) {
   toast(product.name + ' added to your cart', 'success');
   if (!noDrawer) setTimeout(openDrawer, Fx.reduced() ? 0 : 450);
 }
-
 
 function flyToCart(srcSvg) {
   const src = srcSvg || (!$('product').hidden && $('productStage').querySelector('.watch'));
@@ -91,7 +82,6 @@ function flyToCart(srcSvg) {
   ).onfinish = () => clone.remove();
 }
 
-
 function removeItem(item) {
   cart.splice(cart.indexOf(item), 1);
   saveCart();
@@ -107,7 +97,6 @@ function changeQty(item, delta) {
   item.qty = next;
   saveCart();
 }
-
 
 let drawerTimer = null;
 function renderDrawer() {
@@ -186,7 +175,6 @@ $('drawerCheckout').onclick = () => {
   showView('cart');
 };
 
-
 function makeCartRow(item) {
   const product = findProduct(item.productId);
   const row = make('div', 'cart-row');
@@ -200,7 +188,6 @@ function makeCartRow(item) {
   row.querySelector('.q').textContent = item.qty;
   row.querySelector('.line').textContent = formatMoney(item.unit * item.qty);
   row.querySelector('.line').dataset.val = item.unit * item.qty;
-
 
   const [minus, plus] = row.querySelectorAll('.qty button');
   const update = (delta) => {
@@ -232,7 +219,6 @@ function makeCartRow(item) {
   return row;
 }
 
-
 function prefillCheckout() {
   if (!currentUser) return;
   if (!$('customerName').value) $('customerName').value = currentUser.name;
@@ -263,7 +249,6 @@ function renderCart() {
   scheduleQuote(0);
 }
 
-
 function scheduleQuote(delay) {
   clearTimeout(quoteTimer);
   quoteTimer = setTimeout(refreshQuote, delay === undefined ? 250 : delay);
@@ -284,7 +269,6 @@ async function refreshQuote() {
     renderSummary();
   } catch (err) {
     if (couponCode) {
-
       couponCode = '';
       localStorage.removeItem('cartCoupon');
       setCouponMessage(err.message, false);
@@ -308,7 +292,6 @@ function renderSummary() {
   Fx.countTo($('sumShip'), q.shipping, { format: (n) => (n < 0.5 ? 'Free' : formatMoney(n)) });
   Fx.countTo($('sumTotal'), q.total, { format: formatMoney });
 
-
   const paid = q.subtotal - q.discount;
   const left = q.freeDeliveryAbove - paid;
   const wasFree = $('shipBar').classList.contains('free');
@@ -318,7 +301,6 @@ function renderSummary() {
   $('shipFill').style.transform = 'scaleX(' + clamp(paid / q.freeDeliveryAbove, 0, 1).toFixed(3) + ')';
   if (left <= 0 && !wasFree && !Fx.reduced()) Fx.confettiFrom($('shipBar'), 18);
 
-
   document.querySelectorAll('.cart-row').forEach((row) => {
     const issue = q.issues.find((i) => i.productId === row.dataset.pid);
     row.classList.toggle('bad', !!issue);
@@ -327,7 +309,6 @@ function renderSummary() {
   $('toReview').disabled = q.issues.length > 0;
   $('toReview').title = q.issues.length ? q.issues[0].message : '';
 }
-
 
 function setCouponMessage(text, ok) {
   $('couponMsg').className = 'message' + (ok ? ' success' : '');
@@ -344,7 +325,6 @@ function showCouponState() {
 
 $('couponApply').onclick = async () => {
   if (couponCode) {
-
     couponCode = '';
     localStorage.removeItem('cartCoupon');
     $('couponInput').value = '';
@@ -360,7 +340,6 @@ $('couponApply').onclick = async () => {
   }
   $('couponApply').disabled = true;
   try {
-
     const q = await api('/api/orders/quote', { method: 'POST', body: { items: cartLines(), couponCode: code } });
     couponCode = q.couponCode;
     localStorage.setItem('cartCoupon', couponCode);
@@ -382,7 +361,6 @@ $('couponInput').onkeydown = (e) => {
     $('couponApply').click();
   }
 };
-
 
 function setStep(n, instant) {
   const from = ['stepDetails', 'stepReview', 'stepDone'][checkoutStep - 1];
@@ -415,7 +393,6 @@ function setStep(n, instant) {
   }
   window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
 }
-
 
 function enterCart() {
   if (checkoutStep !== 1) setStep(1, true);

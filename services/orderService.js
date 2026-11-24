@@ -1,4 +1,3 @@
-
 const crypto = require('crypto');
 const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
@@ -6,8 +5,6 @@ const Order = require('../models/Order');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
 const { buildQuote } = require('./pricingService');
-
-
 
 function makeOrderNumber() {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -17,16 +14,11 @@ function makeOrderNumber() {
   return 'MER-' + date + '-' + random;
 }
 
-
 async function giveStockBack(taken) {
   for (const [id, qty] of taken) {
     await Product.updateOne({ _id: id }, { $inc: { stock: qty } });
   }
 }
-
-
-
-
 
 let queue = Promise.resolve();
 function placeOrder(user, body) {
@@ -36,11 +28,8 @@ function placeOrder(user, body) {
 }
 
 async function placeOrderNow(user, body) {
-
   const quote = await buildQuote(body.items, body.couponCode);
   if (quote.issues.length > 0) throw new AppError(409, quote.issues[0].message);
-
-
 
   const taken = [];
   for (const [id, qty] of quote.wanted) {
@@ -51,7 +40,6 @@ async function placeOrderNow(user, body) {
     }
     taken.push([id, qty]);
   }
-
 
   let couponUsed = false;
   if (quote.coupon) {
@@ -64,7 +52,6 @@ async function placeOrderNow(user, body) {
     }
     couponUsed = true;
   }
-
 
   try {
     let order = null;
@@ -88,7 +75,6 @@ async function placeOrderNow(user, body) {
       }
     }
     if (!order) throw new AppError(500, 'Could not create a unique order number');
-
 
     if (body.saveAddress !== false) {
       await User.updateOne({ _id: user._id }, { address: body.customer.address });

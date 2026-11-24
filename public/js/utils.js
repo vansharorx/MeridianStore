@@ -1,30 +1,22 @@
-
-
-
 function $(id) {
   return document.getElementById(id);
 }
-
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-
 function formatMoney(number) {
   return '₹' + Math.round(number).toLocaleString('en-IN');
 }
-
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
-
 
 function make(tag, className, text) {
   const el = document.createElement(tag);
@@ -32,11 +24,6 @@ function make(tag, className, text) {
   if (text !== undefined) el.textContent = text;
   return el;
 }
-
-
-
-
-
 
 async function api(url, options) {
   options = options || {};
@@ -58,9 +45,7 @@ async function api(url, options) {
   let data = {};
   try {
     data = await response.json();
-  } catch (err) {
-
-  }
+  } catch (err) {}
 
   if (!response.ok) {
     const error = new Error(data.error || 'Request failed (' + response.status + ')');
@@ -73,11 +58,9 @@ async function api(url, options) {
   return data;
 }
 
-
 function starsHtml(rating) {
   return '<span class="stars" style="--r:' + (rating || 0) + '" aria-hidden="true">★★★★★</span>';
 }
-
 
 function ratingLine(product, long) {
   if (!product.ratingCount) return '<span class="muted small">No reviews yet</span>';
@@ -92,7 +75,6 @@ function ratingLine(product, long) {
     ')</span>'
   );
 }
-
 
 function stockInfo(product) {
   if (product.stock < 1) return { text: 'Out of stock', cls: 'out' };

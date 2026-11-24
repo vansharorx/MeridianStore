@@ -1,11 +1,6 @@
-
-
-
-
 :root {
   --lux: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
-
 
 section.view-out {
   animation: viewOut 0.17s ease-in forwards !important;
@@ -29,7 +24,6 @@ section.view-in {
     transform: translateY(-16px);
   }
 }
-
 
 .card.rv {
   transition-delay: calc(var(--i, 0) * 70ms);
@@ -67,7 +61,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 .card .stage {
   transform: perspective(800px) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
@@ -82,7 +75,6 @@ html[data-theme='dark'] .skeleton-block::before {
 .card .stage::after {
   transition: opacity 0.3s;
 }
-
 
 .stage.big .float,
 .qv-stage .float {
@@ -119,7 +111,6 @@ html[data-theme='dark'] .skeleton-block::before {
 .qv-stage .watch .case {
   transition: fill 0.5s ease;
 }
-
 
 .ripple {
   position: absolute;
@@ -223,7 +214,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 .heart.on svg {
   animation: heartPop 0.55s var(--lux);
 }
@@ -265,7 +255,6 @@ html[data-theme='dark'] .skeleton-block::before {
   border-radius: 2px;
 }
 
-
 .stock-badge.low {
   animation: lowPulse 2s ease-in-out infinite;
 }
@@ -293,7 +282,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 .toast {
   opacity: 0;
   transform: translateY(24px) scale(0.96);
@@ -318,7 +306,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 .shake {
   animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
@@ -342,7 +329,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 #toTop {
   opacity: 0;
   transform: translateY(20px) scale(0.6) rotate(-180deg);
@@ -360,7 +346,6 @@ html[data-theme='dark'] .skeleton-block::before {
   transform: translateY(-4px) rotate(360deg);
 }
 
-
 .intro {
   perspective: 900px;
 }
@@ -369,7 +354,6 @@ html[data-theme='dark'] .skeleton-block::before {
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
-
 
 .banner.rv {
   transform: none;
@@ -395,7 +379,6 @@ html[data-theme='dark'] .skeleton-block::before {
   opacity: 1;
 }
 
-
 .tile .tile-watch {
   transition: transform 0.8s var(--lux);
 }
@@ -415,9 +398,6 @@ html[data-theme='dark'] .skeleton-block::before {
   transform: translateX(120%);
 }
 
-
-
-
 .dr-row {
   animation: rowIn 0.5s var(--lux) both;
   animation-delay: calc(var(--i, 0) * 60ms + 150ms);
@@ -428,7 +408,6 @@ html[data-theme='dark'] .skeleton-block::before {
     transform: translateX(30px);
   }
 }
-
 
 .suggest {
   animation: dropIn 0.25s var(--lux);
@@ -444,7 +423,6 @@ html[data-theme='dark'] .skeleton-block::before {
     transform: translateY(-8px) scaleY(0.96);
   }
 }
-
 
 .recent .recent-card {
   opacity: 0;
@@ -464,7 +442,6 @@ html[data-theme='dark'] .skeleton-block::before {
   transition-delay: 0s;
 }
 
-
 .tray-item.pop-in {
   animation: trayPop 0.55s var(--lux);
 }
@@ -482,7 +459,6 @@ html[data-theme='dark'] .skeleton-block::before {
   animation-delay: calc(var(--i) * 110ms + 200ms);
 }
 
-
 .review.slide-in {
   animation: reviewIn 0.7s var(--lux);
 }
@@ -493,7 +469,6 @@ html[data-theme='dark'] .skeleton-block::before {
     background: rgba(224, 165, 38, 0.18);
   }
 }
-
 
 .done-check circle {
   stroke-dasharray: 151;
@@ -513,7 +488,6 @@ html[data-theme='dark'] .skeleton-block::before {
     transform: scale(1.12);
   }
 }
-
 
 .tab-in {
   animation: viewIn 0.5s var(--lux) both;
@@ -567,7 +541,6 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
@@ -587,7 +560,6 @@ html.theme-fade *::after {
   z-index: 9999;
 }
 
-
 .user-btn::after {
   content: '';
   position: absolute;
@@ -603,7 +575,6 @@ html.theme-fade *::after {
 .user-btn:hover::after {
   transform: scaleX(1);
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   *,

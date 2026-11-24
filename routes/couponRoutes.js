@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const coupons = require('../controllers/couponController');
 const { protect, restrictTo } = require('../middleware/auth');

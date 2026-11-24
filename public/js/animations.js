@@ -1,20 +1,8 @@
-
-
-
-
-
-
-
 const Fx = {};
-
 
 Fx.reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 Fx.wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-
-
-
-
 
 Fx.toast = function (text, type) {
   const box = $('toasts');
@@ -43,10 +31,6 @@ function toast(text, type) {
   Fx.toast(text, type);
 }
 
-
-
-
-
 Fx.countTo = function (el, to, options) {
   options = options || {};
   const format = options.format || ((n) => String(Math.round(n)));
@@ -67,9 +51,6 @@ Fx.countTo = function (el, to, options) {
   };
   el._count = requestAnimationFrame(step);
 };
-
-
-
 
 const CONFETTI_COLORS = ['#e4b94e', '#f6e3a1', '#ffffff', '#8fa6ff', '#c4213a', '#2d4b8f'];
 
@@ -109,7 +90,6 @@ Fx.confettiFrom = function (el, amount) {
   Fx.confetti(r.left + r.width / 2, r.top + r.height / 2, amount);
 };
 
-
 Fx.burst = function (el) {
   if (Fx.reduced()) return;
   const r = el.getBoundingClientRect();
@@ -136,9 +116,6 @@ Fx.burst = function (el) {
   setTimeout(() => layer.remove(), 800);
 };
 
-
-
-
 document.addEventListener('pointerdown', (e) => {
   if (Fx.reduced()) return;
   const target = e.target.closest('.btn-light,.btn-primary,.btn-outline,.chip,.pg,.tile');
@@ -152,9 +129,6 @@ document.addEventListener('pointerdown', (e) => {
   target.append(ripple);
   setTimeout(() => ripple.remove(), 650);
 });
-
-
-
 
 if (finePointer) {
   let mx = 0,
@@ -180,9 +154,6 @@ if (finePointer) {
     });
   });
 }
-
-
-
 
 if (finePointer) {
   let tiltPending = false,
@@ -213,11 +184,6 @@ if (finePointer) {
   });
 }
 
-
-
-
-
-
 Fx.buttonFlow = async function (btn, work) {
   if (btn.classList.contains('busy') || btn.classList.contains('ok')) return;
   btn.classList.add('busy');
@@ -233,17 +199,11 @@ Fx.buttonFlow = async function (btn, work) {
   btn.classList.remove('ok');
 };
 
-
-
-
 Fx.shake = function (el) {
   el.classList.remove('shake');
   void el.offsetWidth;
   el.classList.add('shake');
 };
-
-
-
 
 Fx.layers = [];
 
@@ -282,9 +242,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-
-
-
 Fx.setTheme = function (dark) {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   localStorage.setItem('theme', dark ? 'dark' : 'light');
@@ -292,7 +249,6 @@ Fx.setTheme = function (dark) {
 Fx.toggleTheme = function (button) {
   const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
   if (document.startViewTransition && !Fx.reduced()) {
-
     const r = button.getBoundingClientRect();
     const x = r.left + r.width / 2,
       y = r.top + r.height / 2;
@@ -305,18 +261,11 @@ Fx.toggleTheme = function (button) {
       );
     });
   } else {
-
     document.documentElement.classList.add('theme-fade');
     Fx.setTheme(dark);
     setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
   }
 };
-
-
-
-
-
-
 
 Fx.startClock = function () {
   setInterval(() => {
@@ -351,9 +300,6 @@ Fx.startClock = function () {
   }
   requestAnimationFrame(sweep);
 };
-
-
-
 
 Fx.rotatable = function (stage) {
   let rx = 0,
@@ -417,9 +363,6 @@ Fx.rotatable = function (stage) {
   });
 };
 
-
-
-
 Fx.heroParallax = function () {
   if (!finePointer) return;
   const hero = $('hero');
@@ -445,9 +388,6 @@ Fx.heroParallax = function () {
   });
 };
 
-
-
-
 Fx.skeletons = function (grid, count) {
   grid.innerHTML = '';
   for (let i = 0; i < count; i++) {
@@ -456,7 +396,6 @@ Fx.skeletons = function (grid, count) {
     grid.append(sk);
   }
 };
-
 
 Fx.leaveCards = async function (grid) {
   const cards = [...grid.querySelectorAll('.card')];
@@ -473,9 +412,6 @@ Fx.leaveCards = async function (grid) {
   );
   await Promise.all(jobs);
 };
-
-
-
 
 Fx.fly = function (fromEl, toEl, onDone) {
   const svg = fromEl && fromEl.querySelector('.watch');
@@ -511,9 +447,6 @@ Fx.fly = function (fromEl, toEl, onDone) {
     if (onDone) onDone();
   };
 };
-
-
-
 
 Fx.initBackToTop = function () {
   const button = $('toTop');
