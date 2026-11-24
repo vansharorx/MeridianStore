@@ -1,5 +1,5 @@
-/* fonts.css - the Jost font is hosted inside the project (public/fonts), so the site
-   works without internet. One "variable" font file covers weights 100 to 900. */
+
+
 @font-face {
   font-family: 'Jost';
   font-style: normal;

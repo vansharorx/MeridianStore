@@ -1,8 +1,8 @@
-// seed/seed.js - run with:  npm run seed
-// Loads the V2 products from data/products.json into the database and creates demo data:
-//   admin account, a demo customer, 2 coupons, a few reviews and 2 sample orders.
-// The server runs this by itself on the first start. Run it by hand to RESET the demo data.
-// WARNING: it clears users, products, coupons, reviews and orders first.
+
+
+
+
+
 const path = require('path');
 const connectDB = require('../config/db');
 const Product = require('../models/Product');
@@ -11,15 +11,15 @@ const Coupon = require('../models/Coupon');
 const Review = require('../models/Review');
 const Order = require('../models/Order');
 
-// In V2 the SVG style came from a hardcoded id -> style map. Now each product stores its own "style".
+
 const OLD_STYLES = { 1: 'chrono', 2: 'diver', 3: 'field', 4: 'moon', 5: 'chrono', 6: 'diver', 7: 'dress', 8: 'pilot' };
 
 async function upsertUser(name, email, password, role, address) {
-  return User.create({ name, email, password, role, address }); // password is hashed by the model
+  return User.create({ name, email, password, role, address });
 }
 
 async function runSeed() {
-  // ---------- products ----------
+
   const oldProducts = require(path.join('..', 'data', 'products.json'));
   await Product.deleteMany({});
   const products = [];
@@ -40,8 +40,8 @@ async function runSeed() {
     );
   }
 
-  // ---------- users ----------
-  await User.deleteMany({}); // start clean so the seed can be run again and again
+
+  await User.deleteMany({});
   const admin = await upsertUser(
     'Meridian Admin',
     'admin@meridian.com',
@@ -64,7 +64,7 @@ async function runSeed() {
     'Sector 17, Chandigarh 160017'
   );
 
-  // ---------- coupons ----------
+
   await Coupon.deleteMany({});
   const inThreeMonths = new Date(Date.now() + 90 * 24 * 3600 * 1000);
   await Coupon.createMany([
@@ -72,7 +72,7 @@ async function runSeed() {
     { code: 'WELCOME500', type: 'flat', value: 500, minOrder: 3000, usageLimit: 50, expiresAt: inThreeMonths },
   ]);
 
-  // ---------- reviews (the average rating is stored on the product) ----------
+
   await Review.deleteMany({});
   const byName = (n) => products.find((p) => p.name === n);
   const reviewData = [
@@ -92,7 +92,7 @@ async function runSeed() {
     await Product.updateOne({ _id: p._id }, { ratingAvg: Math.round(avg * 10) / 10, ratingCount: list.length });
   }
 
-  // ---------- two sample orders for the demo customer ----------
+
   await Order.deleteMany({});
   const daysAgo = (n) => new Date(Date.now() - n * 24 * 3600 * 1000);
   const chrono = byName('Chronograph Elite');
@@ -142,7 +142,7 @@ async function runSeed() {
   return { products: products.length, admin: admin.email };
 }
 
-// Run directly: "node seed/seed.js"
+
 if (require.main === module) {
   connectDB()
     .then(runSeed)

@@ -1,21 +1,21 @@
-// watch.js - draws a realistic watch as an SVG picture.
-// Colors come from CSS variables (--case, --strap, --dial). Shine and shadows use the
-// gradients defined at the top of index.html.
-// V3: the style of each watch (chrono, diver, field, moon, dress, pilot) is no longer a hardcoded
-// id -> style map. Every product now has its own "style" field and "dial" color in the database,
-// so a watch added from the admin panel is drawn by this same code.
 
-const VIEWS = ['0 0 200 300', '42 92 116 116', '108 100 82 100']; // full watch, dial close-up, crown close-up
+
+
+
+
+
+
+const VIEWS = ['0 0 200 300', '42 92 116 116', '108 100 82 100'];
 const STYLE_NAMES = ['chrono', 'diver', 'field', 'moon', 'dress', 'pilot'];
 const ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
-// Style of a product: its own "style" field (fallback: guess from the category)
+
 function watchStyle(product) {
   if (STYLE_NAMES.includes(product.style)) return product.style;
   return { Dress: 'dress', Sport: 'diver', Field: 'field' }[product.category] || 'dress';
 }
 
-// Real time as angles (degrees) for the three hands. Used so every watch shows the current time.
+
 function clockAngles() {
   const now = new Date();
   const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
@@ -24,21 +24,21 @@ function clockAngles() {
   return { h: hours * 30, m: minutes * 6, s: seconds * 6, sec: seconds };
 }
 
-// Point on a circle around the dial centre (100,150); angle 0 = 12 o'clock
+
 function polar(radius, degrees) {
   const rad = (degrees * Math.PI) / 180;
   return [100 + radius * Math.sin(rad), 150 - radius * Math.cos(rad)];
 }
 
-// 0 (dark) to 255 (light): decides if hands and text on the dial should be dark or light
+
 function brightness(hex) {
   const n = parseInt(hex.slice(1), 16);
   return (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
 }
 
-// ---------- Strap ----------
+
 function strapTexture(kind, top) {
-  if (kind !== 'Metal' && kind !== 'Rubber') kind = 'Leather'; // custom strap names from the admin look like leather
+  if (kind !== 'Metal' && kind !== 'Rubber') kind = 'Leather';
   const y0 = top ? 8 : 204;
   let svg = '';
   if (kind === 'Metal') {
@@ -50,7 +50,7 @@ function strapTexture(kind, top) {
   if (kind === 'Rubber') {
     for (let y = y0 - 4; y < y0 + 90; y += 5) svg += `<path d="M74 ${y}H126" stroke="#fff" stroke-opacity=".07" />`;
   }
-  // Leather and Rubber: staggered perforation holes
+
   for (let row = 0; row < 8; row++) {
     for (const x of [90, 100, 110]) {
       const y = y0 + row * 11 + (x === 100 ? 5 : 0);
@@ -71,7 +71,7 @@ function strapSvg(kind, top) {
           <path d="${shape}" fill="url(#strapShade)" /><path d="${shape}" fill="url(#strapFade)" />`;
 }
 
-// ---------- Case ----------
+
 function lugsSvg() {
   let svg = '';
   for (const [x, y] of [
@@ -85,7 +85,7 @@ function lugsSvg() {
 }
 
 function pushersSvg(style) {
-  // crown at 3 o'clock, plus two pushers for chronographs
+
   let svg = `<rect class="case" x="163" y="140" width="15" height="20" rx="3" /><rect x="163" y="140" width="15" height="20" rx="3" fill="url(#metalBand)" />
     <path d="M168 141V159M171 141V159M174 141V159" stroke="#000" stroke-opacity=".35" />`;
   if (style === 'chrono') {
@@ -105,7 +105,7 @@ function caseSvg(style) {
       <circle cx="100" cy="150" r="65" fill="url(#caseMetal)" />
       <circle cx="100" cy="150" r="63.5" fill="none" stroke="url(#bevel)" stroke-width="1.6" />`;
   if (style === 'diver' || style === 'chrono') {
-    // dark bezel insert with minute marks and a bright pip at 12
+
     svg += `<circle cx="100" cy="150" r="59" fill="#101216" />
       <circle cx="100" cy="150" r="55.5" fill="none" stroke="#f4f4f0" stroke-opacity=".85" stroke-width="3.4" stroke-dasharray="1 4.8" stroke-dashoffset=".5" />
       <circle cx="100" cy="150" r="59" fill="none" stroke="url(#bevel)" stroke-width="1" />
@@ -116,7 +116,7 @@ function caseSvg(style) {
   return svg + '<circle cx="100" cy="150" r="52" fill="#000" opacity=".6" />';
 }
 
-// ---------- Dial ----------
+
 function subdial(x, y, ink, ticks) {
   const hand = polar(7, ticks);
   return `<circle cx="${x}" cy="${y}" r="11" fill="#000" fill-opacity=".25" stroke="${ink}" stroke-opacity=".55" stroke-width=".7" />
@@ -141,7 +141,7 @@ function dialSvg(style, light) {
       svg += `<text x="${x}" y="${y + 2.8}" text-anchor="middle" font-family="${family}" font-weight="${style === 'pilot' ? 700 : 400}" font-size="${style === 'pilot' ? 9.5 : 6.5}" fill="${ink}">${text}</text>`;
     }
   } else {
-    // applied hour bars
+
     svg += `<circle cx="100" cy="150" r="41.500" fill="none" stroke="${style === 'diver' ? '#e9f3d8' : ink}" stroke-width="7" stroke-dasharray="2.400 19.330" stroke-dashoffset="1.200" />`;
     if (style === 'field') {
       for (const h of [0, 3, 6, 9]) {
@@ -167,9 +167,9 @@ function dialSvg(style, light) {
   return svg;
 }
 
-// ---------- Hands ----------
-// V3: hour and minute hands show the REAL time (animations.js moves them every second).
-// The second hand sweeps with a CSS animation that starts at the real second.
+
+
+
 function handsSvg(light) {
   const hand = light ? '#16181d' : '#f6f6f0';
   const edge = light ? '#fff' : '#000';
@@ -187,8 +187,8 @@ function handsSvg(light) {
       </g>`;
 }
 
-// Put all the parts together. 'choices' is e.g. { Case: 'Gold', Strap: 'Leather' }
-// view: 0 = full watch, 1 = dial close-up, 2 = crown close-up
+
+
 function watchSVG(product, choices, view) {
   const caseColor = findOption(product, choices, 'Case').color;
   const strapOption = findOption(product, choices, 'Strap');
@@ -212,9 +212,9 @@ function watchSVG(product, choices, view) {
     </svg>`;
 }
 
-// ---------- Hero watch: built in separate layers so it can "open up" while you scroll ----------
-// Layers (bottom to top): brace, case, mov (the machine), rotor, dial, hands, bezel.
-// app.js moves, scales and fades each layer (class L-<name>) based on scroll progress.
+
+
+
 function heroWatchSVG() {
   const P = (r, deg) => {
     const a = (deg * Math.PI) / 180;
@@ -222,7 +222,7 @@ function heroWatchSVG() {
   };
   const oct = (r) => Array.from({ length: 8 }, (_, k) => P(r, 22.5 + k * 45).join(',')).join(' ');
 
-  // bracelet
+
   let links = '';
   for (let y = -110; y < 620; y += 52) {
     for (const [x, w, hi] of [
@@ -236,7 +236,7 @@ function heroWatchSVG() {
     }
   }
 
-  // one toothed gear with spokes and a ruby jewel in the middle; JS spins it (class gear)
+
   const gear = (cx, cy, r, teeth, speed, fill) => {
     let d = '';
     const step = (2 * Math.PI) / teeth;
@@ -259,7 +259,7 @@ function heroWatchSVG() {
       <circle cx="${cx}" cy="${cy}" r="3" fill="#c4213a" stroke="#f1d27a" stroke-width="1.400" /></g>`;
   };
 
-  // balance wheel with hairspring (swings back and forth by CSS)
+
   let spiral = '';
   for (let i = 0; i <= 160; i++) {
     const a = (i / 160) * 10 * Math.PI,
@@ -271,7 +271,7 @@ function heroWatchSVG() {
     spokes += `<path d="M262 240L${(262 + 33 * Math.cos((k * 120 * Math.PI) / 180)).toFixed(1)} ${(240 + 33 * Math.sin((k * 120 * Math.PI) / 180)).toFixed(1)}" stroke="#e0b25a" stroke-width="3" />`;
   const balance = `<g class="balance"><circle cx="262" cy="240" r="33" fill="none" stroke="#e0b25a" stroke-width="5" /><circle cx="262" cy="240" r="33" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" />${spokes}<path d="${spiral}" fill="none" stroke="#cfd5de" stroke-width="1" /><circle cx="262" cy="240" r="4" fill="#c4213a" stroke="#f1d27a" stroke-width="1.400" /></g>`;
 
-  // bridges along the rim of the movement, with screws at both ends
+
   const bridge = (a, b) => {
     const s = P(106, a),
       e = P(106, b);
@@ -357,7 +357,7 @@ function heroWatchSVG() {
     </svg>`;
 }
 
-// ---------- Craftsmanship icons (all three are animated by CSS) ----------
+
 function craftIcon(kind) {
   const defs =
     '<defs><linearGradient id="cgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc98" /><stop offset=".5" stop-color="#c99a3d" /><stop offset="1" stop-color="#8a6420" /></linearGradient></defs>';
@@ -396,5 +396,5 @@ function craftIcon(kind) {
       spokes += `<line x1="100" y1="100" x2="${(100 + 70 * Math.cos((k * 120 * Math.PI) / 180)).toFixed(1)}" y2="${(100 + 70 * Math.sin((k * 120 * Math.PI) / 180)).toFixed(1)}" stroke="#d4a64a" stroke-width="6" />`;
     return `<svg viewBox="0 0 200 200">${defs}<g class="swing" style="transform-origin:100px 100px"><circle cx="100" cy="100" r="70" fill="none" stroke="url(#cgGold)" stroke-width="11" />${spokes}<path d="${spiral}" fill="none" stroke="#7d8590" stroke-width="1.400" /><circle cx="100" cy="100" r="8" fill="#c4213a" stroke="#f1d27a" stroke-width="2.500" /></g></svg>`;
   }
-  return '<span class="sheen"></span>'; // stainless steel: a light sweep over a brushed disc
+  return '<span class="sheen"></span>';
 }

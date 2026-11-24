@@ -1,12 +1,12 @@
-/* animations.css - ALL the new V3 motion. (The matching JavaScript is in js/animations.js.)
-   Rules: animate transform + opacity only, keep it smooth and luxury, and turn it all off for
-   people who prefer reduced motion (last block of this file). */
+
+
+
 
 :root {
   --lux: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-/* ---------- page / view transitions ---------- */
+
 section.view-out {
   animation: viewOut 0.17s ease-in forwards !important;
 }
@@ -30,7 +30,7 @@ section.view-in {
   }
 }
 
-/* ---------- staggered cards + skeleton shimmer ---------- */
+
 .card.rv {
   transition-delay: calc(var(--i, 0) * 70ms);
 }
@@ -67,7 +67,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- product cards: lift + 3D tilt + glare ---------- */
+
 .card .stage {
   transform: perspective(800px) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
@@ -83,7 +83,7 @@ html[data-theme='dark'] .skeleton-block::before {
   transition: opacity 0.3s;
 }
 
-/* ---------- product page: idle float + drag rotation + option cross-fade ---------- */
+
 .stage.big .float,
 .qv-stage .float {
   animation: idleFloat 6s ease-in-out infinite;
@@ -120,7 +120,7 @@ html[data-theme='dark'] .skeleton-block::before {
   transition: fill 0.5s ease;
 }
 
-/* ---------- buttons: ripple, press, spinner -> checkmark ---------- */
+
 .ripple {
   position: absolute;
   border-radius: 50%;
@@ -223,7 +223,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- wishlist heart + particles + confetti ---------- */
+
 .heart.on svg {
   animation: heartPop 0.55s var(--lux);
 }
@@ -265,7 +265,7 @@ html[data-theme='dark'] .skeleton-block::before {
   border-radius: 2px;
 }
 
-/* ---------- low-stock pulse ---------- */
+
 .stock-badge.low {
   animation: lowPulse 2s ease-in-out infinite;
 }
@@ -293,7 +293,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- toasts ---------- */
+
 .toast {
   opacity: 0;
   transform: translateY(24px) scale(0.96);
@@ -318,7 +318,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- forms: shake ---------- */
+
 .shake {
   animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
@@ -342,7 +342,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- back to top: appears and rotates ---------- */
+
 #toTop {
   opacity: 0;
   transform: translateY(20px) scale(0.6) rotate(-180deg);
@@ -360,7 +360,7 @@ html[data-theme='dark'] .skeleton-block::before {
   transform: translateY(-4px) rotate(360deg);
 }
 
-/* ---------- hero text parallax ---------- */
+
 .intro {
   perspective: 900px;
 }
@@ -370,7 +370,7 @@ html[data-theme='dark'] .skeleton-block::before {
   will-change: transform;
 }
 
-/* ---------- banners: slide in when scrolled into view ---------- */
+
 .banner.rv {
   transform: none;
 }
@@ -395,7 +395,7 @@ html[data-theme='dark'] .skeleton-block::before {
   opacity: 1;
 }
 
-/* ---------- category tiles ---------- */
+
 .tile .tile-watch {
   transition: transform 0.8s var(--lux);
 }
@@ -415,9 +415,9 @@ html[data-theme='dark'] .skeleton-block::before {
   transform: translateX(120%);
 }
 
-/* ---------- login / signup flip: the flip itself is in pages.css (.flip) ---------- */
 
-/* ---------- drawer rows slide in ---------- */
+
+
 .dr-row {
   animation: rowIn 0.5s var(--lux) both;
   animation-delay: calc(var(--i, 0) * 60ms + 150ms);
@@ -429,7 +429,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- search suggestions ---------- */
+
 .suggest {
   animation: dropIn 0.25s var(--lux);
   transform-origin: top;
@@ -445,7 +445,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- recently viewed: slide in ---------- */
+
 .recent .recent-card {
   opacity: 0;
   transform: translateX(40px);
@@ -464,7 +464,7 @@ html[data-theme='dark'] .skeleton-block::before {
   transition-delay: 0s;
 }
 
-/* ---------- compare ---------- */
+
 .tray-item.pop-in {
   animation: trayPop 0.55s var(--lux);
 }
@@ -482,7 +482,7 @@ html[data-theme='dark'] .skeleton-block::before {
   animation-delay: calc(var(--i) * 110ms + 200ms);
 }
 
-/* ---------- reviews ---------- */
+
 .review.slide-in {
   animation: reviewIn 0.7s var(--lux);
 }
@@ -494,7 +494,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- checkout: success checkmark draws itself ---------- */
+
 .done-check circle {
   stroke-dasharray: 151;
   stroke-dashoffset: 151;
@@ -514,7 +514,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- admin: charts draw themselves, tab content fades ---------- */
+
 .tab-in {
   animation: viewIn 0.5s var(--lux) both;
 }
@@ -567,7 +567,7 @@ html[data-theme='dark'] .skeleton-block::before {
   }
 }
 
-/* ---------- theme change (browsers without View Transitions) ---------- */
+
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
@@ -587,7 +587,7 @@ html.theme-fade *::after {
   z-index: 9999;
 }
 
-/* ---------- nav links underline (user menu, drawer) ---------- */
+
 .user-btn::after {
   content: '';
   position: absolute;
@@ -604,7 +604,7 @@ html.theme-fade *::after {
   transform: scaleX(1);
 }
 
-/* ---------- reduced motion: turn everything off ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

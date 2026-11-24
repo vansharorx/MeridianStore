@@ -1,6 +1,6 @@
-// admin.js - the admin dashboard (admin role only).
-// The page is hidden for normal users here in the frontend, AND every admin API route is
-// protected on the backend (protect + restrictTo('admin')), so hiding is never the only defence.
+
+
+
 
 let adminTab = 'overview';
 const STYLE_LIST = ['chrono', 'diver', 'field', 'moon', 'dress', 'pilot'];
@@ -9,7 +9,7 @@ function isAdmin() {
   return !!(currentUser && currentUser.role === 'admin');
 }
 
-// called by showView('admin')
+
 function enterAdmin() {
   moveTabInk();
   showAdminTab(adminTab);
@@ -48,7 +48,7 @@ async function showAdminTab(tab) {
   }
 }
 
-// ---------------------------------------------------------------- overview
+
 async function renderOverview(body) {
   const s = await api('/api/admin/stats');
   const low = s.lowStock.length
@@ -84,7 +84,6 @@ async function renderOverview(body) {
   drawBarChart($('barChart'), s.topProducts);
 }
 
-// A line chart drawn as SVG. The line "draws itself" with a CSS stroke animation.
 function drawLineChart(box, days) {
   const W = 560,
     H = 220,
@@ -115,7 +114,6 @@ function drawLineChart(box, days) {
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart line-chart">${grid}<path d="${area}" class="area"/><path d="${line}" class="stroke" pathLength="1"/>${dots}${labels}</svg>`;
 }
 
-// A bar chart: the bars grow from the bottom (CSS scaleY animation)
 function drawBarChart(box, items) {
   if (!items.length) {
     box.innerHTML = '<p class="muted">No sales yet.</p>';
@@ -137,7 +135,7 @@ function drawBarChart(box, items) {
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart"><line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" class="grid-line"/>${svg}</svg>`;
 }
 
-// ---------------------------------------------------------------- watches (CRUD)
+
 async function renderWatches(body) {
   const data = await api('/api/products?limit=100&sort=newest');
   body.innerHTML =
@@ -158,7 +156,7 @@ async function renderWatches(body) {
     cells[4].textContent = formatMoney(p.price);
     const input = tr.querySelector('input');
     input.value = p.stock;
-    // update stock only
+
     tr.querySelector('.stock-edit .chip').onclick = async () => {
       try {
         await api('/api/products/' + p.id + '/stock', { method: 'PATCH', body: { stock: Number(input.value) } });
@@ -173,7 +171,7 @@ async function renderWatches(body) {
     const del = tr.querySelector('.del');
     del.onclick = async () => {
       if (!del.classList.contains('sure')) {
-        // first click asks "Sure?", second click deletes
+
         del.classList.add('sure');
         del.textContent = 'Sure?';
         setTimeout(() => {
@@ -199,7 +197,7 @@ async function renderWatches(body) {
   $('addWatch').onclick = () => openWatchForm(null);
 }
 
-// The add / edit form (modal) with a LIVE preview drawn by the same watchSVG() the shop uses
+
 function openWatchForm(product) {
   const modal = $('adminModal');
   const p = product || {
@@ -365,7 +363,7 @@ function openWatchForm(product) {
   Fx.openModal(modal, '#wName');
 }
 
-// ---------------------------------------------------------------- orders
+
 async function renderAdminOrders(body) {
   body.innerHTML =
     '<div class="bar-top"><label class="sel inline">Status <select id="orderFilter"><option value="">All</option>' +
@@ -413,7 +411,7 @@ async function renderAdminOrders(body) {
   await load();
 }
 
-// ---------------------------------------------------------------- coupons
+
 async function renderCoupons(body) {
   const coupons = await api('/api/coupons');
   body.innerHTML = `<div class="table-wrap"><table class="atable"><thead><tr><th>Code</th><th>Discount</th><th>Min order</th><th>Used</th><th>Expires</th><th></th></tr></thead><tbody></tbody></table></div>

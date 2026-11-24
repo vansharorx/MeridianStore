@@ -1,7 +1,7 @@
-// forms.js - small helpers for forms: client-side validation rules, the green tick,
-// the shake on errors and the show/hide password button.
-// (Floating labels are pure CSS: see .field in css/pages.css.)
-// The server validates everything again, so these checks are only for a better experience.
+
+
+
+
 
 const Rules = {
   name: (v) => (v.trim().length >= 2 && v.trim().length <= 60 ? '' : 'Enter your full name (2-60 characters)'),
@@ -17,7 +17,7 @@ const Rules = {
   comment: (v) => (v.trim().length >= 3 ? '' : 'Write at least 3 characters'),
 };
 
-// Check one input. Shows the message / tick and returns true when valid.
+
 function checkField(input, rule) {
   const box = input.closest('.field');
   const message = rule(input.value);
@@ -30,7 +30,7 @@ function checkField(input, rule) {
   return message === '';
 }
 
-// Validate when the person leaves the field, and keep re-checking while typing once it was wrong
+
 function liveValidate(input, rule) {
   input.addEventListener('blur', () => {
     if (input.value !== '' || input.closest('.field').classList.contains('invalid')) checkField(input, rule);
@@ -41,7 +41,7 @@ function liveValidate(input, rule) {
   });
 }
 
-// Check a list of [input, rule] pairs. The first wrong field shakes and gets focus.
+
 function validateAll(pairs) {
   let firstBad = null;
   for (const [input, rule] of pairs) {
@@ -55,13 +55,13 @@ function validateAll(pairs) {
   return true;
 }
 
-// Clear the ticks and errors of a form
+
 function resetFields(form) {
   form.querySelectorAll('.field').forEach((f) => f.classList.remove('valid', 'invalid'));
   form.querySelectorAll('.err').forEach((s) => (s.textContent = ''));
 }
 
-// Eye button: show / hide the password
+
 const EYE =
   '<svg viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF =
@@ -77,7 +77,7 @@ document.querySelectorAll('.eye').forEach((button) => {
   };
 });
 
-// The message line under a form ("Wrong password" ...)
+
 function formMessage(form, text, ok) {
   const line = form.querySelector('.form-msg');
   if (!line) return;

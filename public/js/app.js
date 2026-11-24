@@ -1,14 +1,14 @@
-// app.js - page switching (views), the product page, the hero scroll story, keyboard shortcuts and start-up.
-// (Shop grid is in shop.js, cart in cart.js, the new effects are in animations.js.)
+
+
 
 let currentView = 'shop';
-let currentProduct = null; // the watch being viewed
-let selected = {}; // chosen options, e.g. { Case: 'Steel', Strap: 'Leather' }
-let qty = 1; // quantity chosen on the product page
-let slide = 0; // which picture of the watch is showing (0 full, 1 dial, 2 crown)
+let currentProduct = null;
+let selected = {};
+let qty = 1;
+let slide = 0;
 let viewSeq = 0;
 
-// Fade-up animation when something scrolls into view
+
 const reveal = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
@@ -24,14 +24,14 @@ function watchReveals() {
   document.querySelectorAll('.rv:not(.in)').forEach((el) => reveal.observe(el));
 }
 
-// ---------------------------------------------------------------- views
+
 const PAGE_VIEWS = ['shop', 'product', 'cart', 'orders', 'admin', 'compare'];
 
-// Switch page: the old page fades + slides out, the new one fades + slides in.
-// opts.push === false is used by the browser Back button (so we do not add history again).
+
+
 async function showView(view, opts) {
   opts = opts || {};
-  // protected pages: ask for a login first. (The backend protects the data too.)
+
   if (view === 'orders' && !requireLogin(() => showView('orders'))) return;
   if (view === 'admin') {
     if (!requireLogin(() => showView('admin'))) return;
@@ -44,7 +44,7 @@ async function showView(view, opts) {
     leaving.classList.add('view-out');
     await sleep(170);
     leaving.classList.remove('view-out');
-    if (seq !== viewSeq) return; // another click happened meanwhile
+    if (seq !== viewSeq) return;
   }
 
   if (opts.push !== false) {
@@ -70,23 +70,23 @@ async function showView(view, opts) {
   setTimeout(() => $(view).classList.remove('view-in'), 700);
 }
 
-// the browser Back / Forward buttons
+
 window.addEventListener('popstate', (e) => {
   const state = e.state || { view: 'shop' };
   if (state.view === 'product' && findProduct(state.id)) openProduct(findProduct(state.id), { push: false });
   else showView(state.view === 'product' ? 'shop' : state.view, { push: false });
 });
 
-// Header is see-through on top of the hero, solid white everywhere else
+
 function updateHeader() {
   const onHero = !$('shop').hidden && !$('hero').hidden && $('hero').getBoundingClientRect().bottom > 90;
   document.body.classList.toggle('solid', !onHero);
   updateStory();
 }
 
-// ---------------------------------------------------------------- Scroll story: the hero watch opens up while you scroll
-// (V2 code, unchanged.)
-// [layer, start, end, moveY, scale, rotate, fades away?] - start/end are scroll progress (0 to 1)
+
+
+
 const STEPS = [
   ['L-hands', 0.1, 0.3, -90, 1.1, 0, true],
   ['L-bezel', 0.28, 0.5, -70, 1.3, 0, true],
@@ -119,7 +119,7 @@ function updateStory() {
   $('storyBar').style.width = p * 100 + '%';
 }
 
-// ---------------------------------------------------------------- product page
+
 function showStock() {
   const stock = stockInfo(currentProduct);
   $('productStock').textContent = stock.text;
@@ -156,7 +156,7 @@ async function openProduct(product, opts) {
   await showView('product', opts);
 }
 
-// the watch picture: float (idle) > rot (drag) > svg
+
 function drawStage(mode) {
   $('productStage').innerHTML = stageMarkup(currentProduct, selected, slide, mode);
 }
@@ -178,7 +178,7 @@ function setSlide(view) {
     .forEach((b, i) => b.classList.toggle('on', i === slide));
 }
 
-// price shown with the compare-at price; "animate" counts the numbers up or down
+
 function drawPrice(animate) {
   const price = getPrice(currentProduct, selected);
   const was = currentProduct.compareAt + price - currentProduct.price;
@@ -223,7 +223,7 @@ $('qtyPlus').onclick = () => {
   popNumber($('qtyVal'));
 };
 
-// ---------------------------------------------------------------- navigation
+
 function goHome() {
   resetShopFilters(false);
   return showView('shop');
@@ -273,8 +273,8 @@ $('newsForm').onsubmit = (e) => {
   if (ok) $('newsEmail').value = '';
 };
 
-// ---------------------------------------------------------------- keyboard shortcuts
-//  /  focus the search box     Esc  close modals and drawers (animations.js)     ← →  change the watch view
+
+
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !Fx.layers.length) {
@@ -286,8 +286,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ---------------------------------------------------------------- scroll effects
-// header shrinks + blurs, progress bar, banner parallax, back-to-top button
+
+
 let frame = 0,
   lastY = 0;
 window.addEventListener(
@@ -301,10 +301,10 @@ window.addEventListener(
       $('top').classList.toggle('scrolled', y > 10);
       $('progress').style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
       updateHeader();
-      // header slides away while reading down, comes back when scrolling up
+
       $('top').classList.toggle('hide', y > lastY && y > 300 && document.body.classList.contains('solid'));
       lastY = y;
-      // banner watches drift at a different speed than the page (parallax)
+
       document.querySelectorAll('.banner').forEach((b) => {
         const r = b.getBoundingClientRect();
         b.querySelector('span:last-child').style.setProperty('--py', (r.top / innerHeight - 0.5) * -60 + 'px');
@@ -315,7 +315,7 @@ window.addEventListener(
   { passive: true }
 );
 
-// custom cursor: a clock hand. Its tip is the real pointer and it turns to face the way you move (V2 code)
+
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const hand = $('cursor');
   hand.innerHTML =
@@ -349,15 +349,15 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.addEventListener('mouseup', () => (goal = hand.classList.contains('big') ? 1.3 : 1));
   document.addEventListener('mouseleave', () => hand.classList.remove('on'));
   (function turn() {
-    if (performance.now() - moved > 700) target = -35; // rests like a normal pointer
-    const diff = ((target - angle + 540) % 360) - 180; // shortest way round
+    if (performance.now() - moved > 700) target = -35;
+    const diff = ((target - angle + 540) % 360) - 180;
     angle += diff * 0.14;
     scale += (goal - scale) * 0.2;
     hand.style.transform = `translate(${x - 11}px,${y - 1}px) rotate(${angle}deg) scale(${scale})`;
     requestAnimationFrame(turn);
   })();
 }
-// footer wordmark: letters rise one by one
+
 const mark = document.querySelector('.mark');
 mark.innerHTML = [...mark.textContent]
   .map((ch, i) => `<span style="transition-delay:${i * 70}ms">${ch}</span>`)
@@ -365,7 +365,7 @@ mark.innerHTML = [...mark.textContent]
 mark.classList.add('rv');
 document.querySelectorAll('.title').forEach((t) => t.classList.add('rv'));
 
-// ---------------------------------------------------------------- start
+
 async function start() {
   $('loaderIcon').innerHTML = craftIcon('gear');
   Fx.initBackToTop();
@@ -384,6 +384,6 @@ async function start() {
     $('shopError').hidden = false;
     $('shopError').textContent = 'Could not reach the server: ' + err.message;
   }
-  setTimeout(() => $('loader').classList.add('done'), 1100); // intro screen fades away
+  setTimeout(() => $('loader').classList.add('done'), 1100);
 }
 start();

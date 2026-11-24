@@ -1,5 +1,5 @@
-// invoice.js - loads ONE order from the API and draws a printable invoice.
-// The order is protected: only its owner (or an admin) can open it, using the saved JWT token.
+
+
 const params = new URLSearchParams(location.search);
 const orderId = params.get('id');
 const sheet = document.getElementById('sheet');

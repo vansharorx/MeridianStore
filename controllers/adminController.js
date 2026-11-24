@@ -1,20 +1,20 @@
-// controllers/adminController.js - sales statistics for the admin dashboard.
+
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 const User = require('../models/User');
 const asyncHandler = require('../utils/asyncHandler');
 
-const LOW_STOCK_LIMIT = 3; // "low stock" means 3 or fewer left
+const LOW_STOCK_LIMIT = 3;
 
-// GET /api/admin/stats
+
 exports.stats = asyncHandler(async (req, res) => {
   const orders = await Order.find();
   const products = await Product.find();
 
-  // total revenue and number of orders
+
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
 
-  // units sold per watch -> best seller and top 5
+
   const sold = {};
   for (const order of orders) {
     for (const item of order.items) sold[item.name] = (sold[item.name] || 0) + item.qty;
@@ -23,7 +23,7 @@ exports.stats = asyncHandler(async (req, res) => {
     .map(([name, units]) => ({ name, units }))
     .sort((a, b) => b.units - a.units);
 
-  // revenue of the last 7 days (for the line chart)
+
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const day = new Date();

@@ -1,4 +1,4 @@
-// orders.js - "My Orders": order history with an animated Placed -> Packed -> Shipped -> Delivered tracker.
+
 
 const STATUS_STEPS = ['Placed', 'Packed', 'Shipped', 'Delivered'];
 
@@ -6,7 +6,7 @@ async function loadOrders() {
   const box = $('ordersList');
   box.innerHTML = '<div class="skeleton-block"></div><div class="skeleton-block"></div>';
   try {
-    const orders = await api('/api/orders'); // the server only returns THIS user's orders
+    const orders = await api('/api/orders');
     box.innerHTML = '';
     if (!orders.length) {
       box.innerHTML =
@@ -30,7 +30,7 @@ function makeOrderCard(order, index) {
   card.style.setProperty('--i', Math.min(index, 4));
   const current = STATUS_STEPS.indexOf(order.status);
 
-  // date when each status was reached
+
   const when = {};
   (order.statusHistory || []).forEach((h) => (when[h.status] = h.at));
 

@@ -1,6 +1,6 @@
-/* pages.css - styles for everything NEW in V3 (login, orders, admin, compare, drawer, filters ...)
-   plus the dark theme. It is loaded after style.css (V2), so these rules can extend or override it.
-   Motion (keyframes, transitions, effects) is kept separate in animations.css. */
+
+
+
 
 [hidden] {
   display: none !important;
@@ -15,7 +15,7 @@ body.lock {
   overflow: hidden;
 }
 
-/* ---------- dark theme: the same variables as V2, with dark values ---------- */
+
 html[data-theme='dark'] {
   --bg: #0f1013;
   --ink: #f2f2ee;
@@ -84,7 +84,7 @@ body {
     color 0.4s;
 }
 
-/* ---------- header: background lives on ::before so the header can shrink with transform only ---------- */
+
 header {
   background: none !important;
   backdrop-filter: none !important;
@@ -220,7 +220,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   margin: 40px 0 16px;
 }
 
-/* ---------- filter bar ---------- */
+
 .filters {
   align-items: center;
 }
@@ -393,7 +393,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   color: var(--muted);
 }
 
-/* ---------- cards: rating, stock badge, quick view, compare ---------- */
+
 .card .sw {
   position: relative;
 }
@@ -537,7 +537,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   outline-offset: 4px;
 }
 
-/* ---------- product page ---------- */
+
 .rating-line {
   display: flex;
   align-items: center;
@@ -591,7 +591,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   animation: none;
 }
 
-/* ---------- modals ---------- */
+
 .modal {
   position: fixed;
   inset: 0;
@@ -671,7 +671,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   margin: 6px 0 10px;
 }
 
-/* ---------- forms: floating labels, tick, error ---------- */
+
 .field {
   position: relative;
 }
@@ -808,7 +808,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   margin: 6px 0;
 }
 
-/* ---------- auth modal: the flip ---------- */
+
 .auth-card {
   width: min(430px, 100%);
   padding: 0;
@@ -863,7 +863,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   text-underline-offset: 3px;
 }
 
-/* ---------- mini cart drawer ---------- */
+
 #scrim {
   position: fixed;
   inset: 0;
@@ -976,7 +976,7 @@ html[data-theme='dark'] #navTheme svg .rays {
   margin-bottom: 4px;
 }
 
-/* ---------- cart page ---------- */
+
 .steps {
   list-style: none;
   margin: 4px 0 30px;
@@ -1203,7 +1203,7 @@ html[data-theme='dark'] a.btn-primary.linkbtn {
   stroke-linejoin: round;
 }
 
-/* ---------- reviews ---------- */
+
 .reviews {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -1351,7 +1351,7 @@ html[data-theme='dark'] a.btn-primary.linkbtn {
   font-size: 0.9rem;
 }
 
-/* ---------- compare ---------- */
+
 #compareTray {
   position: fixed;
   left: 50%;
@@ -1466,7 +1466,7 @@ html[data-theme='dark'] a.btn-primary.linkbtn {
   margin: 0 4px 4px 0;
 }
 
-/* ---------- orders ---------- */
+
 .order {
   border: 1px solid var(--line);
   padding: 20px 22px;
@@ -1615,7 +1615,7 @@ html[data-theme='dark'] a.btn-primary.linkbtn {
   overflow: hidden;
 }
 
-/* ---------- admin ---------- */
+
 .tabs {
   position: relative;
   display: flex;
@@ -1923,7 +1923,7 @@ html[data-theme='dark'] .chart .dot {
   min-width: 0;
 }
 
-/* ---------- toasts, back to top ---------- */
+
 #toasts {
   position: fixed;
   left: 50%;
@@ -1993,7 +1993,7 @@ html[data-theme='dark'] .toast-bar {
   stroke-linejoin: round;
 }
 
-/* ---------- responsive ---------- */
+
 @media (max-width: 1000px) {
   .stat-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2099,7 +2099,7 @@ html[data-theme='dark'] .toast-bar {
   opacity: 1;
 }
 
-/* small phones: make the header fit (the search icon is reachable with the "/" key or the Watches link) */
+
 @media (max-width: 600px) {
   header {
     padding-left: 14px;

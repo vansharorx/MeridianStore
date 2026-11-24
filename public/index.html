@@ -6,7 +6,6 @@
     <title>Meridian Watches</title>
     <meta name="description" content="Meridian luxury watches" />
     <script>
-      // Set the saved theme BEFORE the page paints, so there is no light/dark flash
       (function () {
         var saved = localStorage.getItem('theme');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -138,7 +137,7 @@
     </header>
 
     <main>
-      <!-- 1. Shop page -->
+
       <section id="shop">
         <div class="story" id="hero">
           <div class="story-pin">
@@ -289,7 +288,7 @@
         </div>
       </section>
 
-      <!-- 2. Product page -->
+
       <section id="product" hidden>
         <div class="wrap">
           <p class="crumbs"><button id="backButton">Home</button> / <span id="crumbName"></span></p>
@@ -375,7 +374,7 @@
         </div>
       </section>
 
-      <!-- 3. Cart + checkout page -->
+
       <section id="cart" hidden>
         <div class="wrap cart-wrap">
           <h2 class="title left">Your cart</h2>
@@ -446,7 +445,7 @@
         </div>
       </section>
 
-      <!-- 4. My orders -->
+
       <section id="orders" hidden>
         <div class="wrap cart-wrap">
           <h2 class="title left">My Orders</h2>
@@ -454,7 +453,7 @@
         </div>
       </section>
 
-      <!-- 5. Admin dashboard (admin role only) -->
+
       <section id="admin" hidden>
         <div class="wrap">
           <h2 class="title left">Admin dashboard</h2>
@@ -467,7 +466,7 @@
         </div>
       </section>
 
-      <!-- 6. Compare -->
+
       <section id="compare" hidden>
         <div class="wrap">
           <p class="crumbs"><button id="compareBack">Home</button> / Compare</p>
@@ -495,14 +494,14 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <p class="muted">Chitkara University<br />care@meridian.store</p>
+          <p class="muted">Chitkara University<br />vansharora@meridian.store</p>
         </div>
       </div>
       <div class="mark">MERIDIAN</div>
       <p class="muted copy">&copy; 2026 Meridian. Built with Node.js, Express and NeDB.</p>
     </footer>
 
-    <!-- ===== overlays ===== -->
+
     <div id="scrim"></div>
 
     <div id="drawer" aria-label="Mini cart" aria-hidden="true">
@@ -610,7 +609,7 @@
     </button>
     <div id="toasts" role="status" aria-live="polite"></div>
 
-    <!-- Order matters: later files use functions from the earlier ones -->
+
     <script src="js/utils.js"></script>
     <script src="js/pricing.js"></script>
     <script src="js/watch.js"></script>

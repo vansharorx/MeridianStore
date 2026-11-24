@@ -1,21 +1,21 @@
-// animations.js - ALL the new V3 motion and interaction effects live here, in one file.
-// Rules we follow: only vanilla JS (CSS classes, Web Animations API, IntersectionObserver,
-// requestAnimationFrame), animate only transform + opacity, and switch effects off when the
-// person asks for reduced motion. The matching styles are in css/animations.css.
-//
-// Everything is collected in one object called Fx, so other files call Fx.confetti(), Fx.toast() ...
+
+
+
+
+
+
 
 const Fx = {};
 
-// true when the user's system says "reduce motion"
+
 Fx.reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 Fx.wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-// ---------------------------------------------------------------------------
-// 1. Toasts: stacked, slide in, auto dismiss with a shrinking progress bar
-// ---------------------------------------------------------------------------
-// type: 'success' | 'error' | '' (plain)
+
+
+
+
 Fx.toast = function (text, type) {
   const box = $('toasts');
   const toast = make('div', 'toast ' + (type || ''));
@@ -23,7 +23,7 @@ Fx.toast = function (text, type) {
   const bar = make('i', 'toast-bar');
   toast.append(bar);
   box.append(toast);
-  while (box.children.length > 4) box.firstChild.remove(); // keep at most 4 on screen
+  while (box.children.length > 4) box.firstChild.remove();
 
   const life = type === 'error' ? 4500 : 3000;
   bar.style.animationDuration = life + 'ms';
@@ -38,15 +38,15 @@ Fx.toast = function (text, type) {
   const timer = setTimeout(close, life);
   toast.onclick = close;
 };
-// V2 code calls toast('text'): keep that name working
+
 function toast(text, type) {
   Fx.toast(text, type);
 }
 
-// ---------------------------------------------------------------------------
-// 2. Animated number counter (revenue, totals, prices)
-// ---------------------------------------------------------------------------
-// Fx.countTo(element, 1500, { format: formatMoney }) counts from the number shown now to 1500.
+
+
+
+
 Fx.countTo = function (el, to, options) {
   options = options || {};
   const format = options.format || ((n) => String(Math.round(n)));
@@ -61,16 +61,16 @@ Fx.countTo = function (el, to, options) {
   const start = performance.now();
   const step = (now) => {
     const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3); // ease-out
+    const eased = 1 - Math.pow(1 - t, 3);
     el.textContent = format(from + (to - from) * eased);
     if (t < 1) el._count = requestAnimationFrame(step);
   };
   el._count = requestAnimationFrame(step);
 };
 
-// ---------------------------------------------------------------------------
-// 3. Confetti burst + wishlist particle burst
-// ---------------------------------------------------------------------------
+
+
+
 const CONFETTI_COLORS = ['#e4b94e', '#f6e3a1', '#ffffff', '#8fa6ff', '#c4213a', '#2d4b8f'];
 
 Fx.confetti = function (x, y, amount) {
@@ -87,7 +87,7 @@ Fx.confetti = function (x, y, amount) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 90 + Math.random() * 220;
     const dx = Math.cos(angle) * speed;
-    const dy = Math.sin(angle) * speed - 120; // shoot upwards first
+    const dy = Math.sin(angle) * speed - 120;
     piece.animate(
       [
         { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
@@ -103,13 +103,13 @@ Fx.confetti = function (x, y, amount) {
   }
   setTimeout(() => layer.remove(), 2000);
 };
-// confetti from the middle of an element
+
 Fx.confettiFrom = function (el, amount) {
   const r = el.getBoundingClientRect();
   Fx.confetti(r.left + r.width / 2, r.top + r.height / 2, amount);
 };
 
-// small particles flying out of an element (the wishlist heart)
+
 Fx.burst = function (el) {
   if (Fx.reduced()) return;
   const r = el.getBoundingClientRect();
@@ -136,9 +136,9 @@ Fx.burst = function (el) {
   setTimeout(() => layer.remove(), 800);
 };
 
-// ---------------------------------------------------------------------------
-// 4. Ripple on button clicks
-// ---------------------------------------------------------------------------
+
+
+
 document.addEventListener('pointerdown', (e) => {
   if (Fx.reduced()) return;
   const target = e.target.closest('.btn-light,.btn-primary,.btn-outline,.chip,.pg,.tile');
@@ -153,9 +153,9 @@ document.addEventListener('pointerdown', (e) => {
   setTimeout(() => ripple.remove(), 650);
 });
 
-// ---------------------------------------------------------------------------
-// 5. Magnetic buttons: they lean towards the cursor when it comes close
-// ---------------------------------------------------------------------------
+
+
+
 if (finePointer) {
   let mx = 0,
     my = 0,
@@ -181,9 +181,9 @@ if (finePointer) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// 6. 3D tilt + moving glare on product cards (mouse only)
-// ---------------------------------------------------------------------------
+
+
+
 if (finePointer) {
   let tiltPending = false,
     tiltEvent = null;
@@ -213,16 +213,16 @@ if (finePointer) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// 7. Button flow: spinner -> checkmark -> back to normal (Add to cart, Log in ...)
-// ---------------------------------------------------------------------------
-// The button needs this inside:  <span class="lbl">..</span><i class="spin-ic"></i><svg class="ck">..</svg>
-// "work" is an async function; if it throws, the spinner stops and the error goes to the caller.
+
+
+
+
+
 Fx.buttonFlow = async function (btn, work) {
   if (btn.classList.contains('busy') || btn.classList.contains('ok')) return;
   btn.classList.add('busy');
   try {
-    await Promise.all([work ? work() : null, Fx.wait(Fx.reduced() ? 0 : 550)]); // show the spinner for a moment
+    await Promise.all([work ? work() : null, Fx.wait(Fx.reduced() ? 0 : 550)]);
   } catch (err) {
     btn.classList.remove('busy');
     throw err;
@@ -233,19 +233,19 @@ Fx.buttonFlow = async function (btn, work) {
   btn.classList.remove('ok');
 };
 
-// ---------------------------------------------------------------------------
-// 8. Shake (wrong input)
-// ---------------------------------------------------------------------------
+
+
+
 Fx.shake = function (el) {
   el.classList.remove('shake');
-  void el.offsetWidth; // restart the animation
+  void el.offsetWidth;
   el.classList.add('shake');
 };
 
-// ---------------------------------------------------------------------------
-// 9. Modals and layers (Esc closes the top one)
-// ---------------------------------------------------------------------------
-Fx.layers = []; // each layer = a function that closes it
+
+
+
+Fx.layers = [];
 
 Fx.openModal = function (modal, focusSelector) {
   modal._returnFocus = document.activeElement;
@@ -282,9 +282,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ---------------------------------------------------------------------------
-// 10. Dark / light theme with an animated circular reveal
-// ---------------------------------------------------------------------------
+
+
+
 Fx.setTheme = function (dark) {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   localStorage.setItem('theme', dark ? 'dark' : 'light');
@@ -292,7 +292,7 @@ Fx.setTheme = function (dark) {
 Fx.toggleTheme = function (button) {
   const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
   if (document.startViewTransition && !Fx.reduced()) {
-    // Modern browsers: the new theme grows out of the button like a circle
+
     const r = button.getBoundingClientRect();
     const x = r.left + r.width / 2,
       y = r.top + r.height / 2;
@@ -305,19 +305,19 @@ Fx.toggleTheme = function (button) {
       );
     });
   } else {
-    // Other browsers: colours cross-fade through CSS transitions
+
     document.documentElement.classList.add('theme-fade');
     Fx.setTheme(dark);
     setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
   }
 };
 
-// ---------------------------------------------------------------------------
-// 11. Live clock: every watch shows the real time
-// ---------------------------------------------------------------------------
-// Hour + minute hands are moved once a second. The small watches' second hand is a CSS
-// animation that starts at the real second (see watch.js). The big hero watch's second hand is
-// moved here (about 20 times a second) but only while the hero is not yet scroll-animated.
+
+
+
+
+
+
 Fx.startClock = function () {
   setInterval(() => {
     const t = clockAngles();
@@ -342,9 +342,9 @@ Fx.startClock = function () {
   let last = 0;
   function sweep(now) {
     requestAnimationFrame(sweep);
-    if (Fx.reduced() || now - last < 50) return; // about 20 frames per second is enough
+    if (Fx.reduced() || now - last < 50) return;
     const hero = $('hero');
-    if (!hero || hero.hidden || $('shop').hidden || window.scrollY > innerHeight * 0.5) return; // only at the top of the page
+    if (!hero || hero.hidden || $('shop').hidden || window.scrollY > innerHeight * 0.5) return;
     last = now;
     const hand = hero.querySelector('.hero-s');
     if (hand) hand.setAttribute('transform', `rotate(${clockAngles().s.toFixed(1)} 200 200)`);
@@ -352,9 +352,9 @@ Fx.startClock = function () {
   requestAnimationFrame(sweep);
 };
 
-// ---------------------------------------------------------------------------
-// 12. Drag / swipe to rotate the product watch + gentle hover tilt
-// ---------------------------------------------------------------------------
+
+
+
 Fx.rotatable = function (stage) {
   let rx = 0,
     ry = 0,
@@ -366,7 +366,7 @@ Fx.rotatable = function (stage) {
     running = false;
 
   function loop() {
-    rx += (tx - rx) * 0.14; // move a little towards the target every frame (smooth spring back)
+    rx += (tx - rx) * 0.14;
     ry += (ty - ry) * 0.14;
     stage.style.setProperty('--rx', rx.toFixed(2) + 'deg');
     stage.style.setProperty('--ry', ry.toFixed(2) + 'deg');
@@ -417,9 +417,9 @@ Fx.rotatable = function (stage) {
   });
 };
 
-// ---------------------------------------------------------------------------
-// 13. Hero text parallax tilt (follows the mouse a little)
-// ---------------------------------------------------------------------------
+
+
+
 Fx.heroParallax = function () {
   if (!finePointer) return;
   const hero = $('hero');
@@ -445,9 +445,9 @@ Fx.heroParallax = function () {
   });
 };
 
-// ---------------------------------------------------------------------------
-// 14. Skeleton placeholders + leaving cards
-// ---------------------------------------------------------------------------
+
+
+
 Fx.skeletons = function (grid, count) {
   grid.innerHTML = '';
   for (let i = 0; i < count; i++) {
@@ -457,7 +457,7 @@ Fx.skeletons = function (grid, count) {
   }
 };
 
-// Old cards fade out one after another (returns a promise that finishes when they are gone)
+
 Fx.leaveCards = async function (grid) {
   const cards = [...grid.querySelectorAll('.card')];
   if (!cards.length || Fx.reduced()) return;
@@ -474,9 +474,9 @@ Fx.leaveCards = async function (grid) {
   await Promise.all(jobs);
 };
 
-// ---------------------------------------------------------------------------
-// 15. Fly a small copy of a watch from one element to another (compare tray)
-// ---------------------------------------------------------------------------
+
+
+
 Fx.fly = function (fromEl, toEl, onDone) {
   const svg = fromEl && fromEl.querySelector('.watch');
   if (!svg || Fx.reduced()) {
@@ -512,9 +512,9 @@ Fx.fly = function (fromEl, toEl, onDone) {
   };
 };
 
-// ---------------------------------------------------------------------------
-// 16. Back to top button
-// ---------------------------------------------------------------------------
+
+
+
 Fx.initBackToTop = function () {
   const button = $('toTop');
   button.onclick = () => window.scrollTo({ top: 0, behavior: Fx.reduced() ? 'auto' : 'smooth' });

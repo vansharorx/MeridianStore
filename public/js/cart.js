@@ -1,12 +1,12 @@
-// cart.js - the shopping cart: kept in the browser (localStorage), shown in the mini drawer and on
-// the cart page, priced by the SERVER (/api/orders/quote), and sent to the server at checkout.
-// Each cart item: { productId, name, options: { Case, Strap }, unit, qty }
-// "unit" is only for display. The server calculates the real prices again.
+
+
+
+
 
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
-let couponCode = localStorage.getItem('cartCoupon') || ''; // applied coupon code
-let lastQuote = null; // the last answer from /api/orders/quote
-let checkoutStep = 1; // 1 Details, 2 Review, 3 Confirmed
+let couponCode = localStorage.getItem('cartCoupon') || '';
+let lastQuote = null;
+let checkoutStep = 1;
 let quoteTimer = null;
 const MAX_LINE_QTY = 10;
 
@@ -22,15 +22,15 @@ function cartLines() {
   return cart.map((i) => ({ productId: i.productId, options: i.options, qty: i.qty }));
 }
 
-// Remove cart lines whose watch is gone and refresh the display prices (needs the catalog from shop.js)
+
 function syncCart() {
   cart = cart.filter((item) => findProduct(item.productId));
   for (const item of cart) item.unit = getPrice(findProduct(item.productId), item.options);
   saveCart();
 }
 
-// ---------- add to cart ----------
-// srcSvg = the watch picture that should fly to the cart icon (optional)
+
+
 function addToCart(product, options, qty, srcSvg, noDrawer) {
   qty = qty || 1;
   const key = JSON.stringify(options);
@@ -49,14 +49,14 @@ function addToCart(product, options, qty, srcSvg, noDrawer) {
   saveCart();
   const counter = $('cartCount');
   counter.classList.remove('bump');
-  void counter.offsetWidth; // restart the animation
+  void counter.offsetWidth;
   counter.classList.add('bump');
   flyToCart(srcSvg);
   toast(product.name + ' added to your cart', 'success');
-  if (!noDrawer) setTimeout(openDrawer, Fx.reduced() ? 0 : 450); // the drawer slides in while the watch is flying
+  if (!noDrawer) setTimeout(openDrawer, Fx.reduced() ? 0 : 450);
 }
 
-// The watch picture flies from the product page into the cart icon
+
 function flyToCart(srcSvg) {
   const src = srcSvg || (!$('product').hidden && $('productStage').querySelector('.watch'));
   if (!src || Fx.reduced()) return;
@@ -91,7 +91,7 @@ function flyToCart(srcSvg) {
   ).onfinish = () => clone.remove();
 }
 
-// ---------- change quantity / remove (used by the drawer and the cart page) ----------
+
 function removeItem(item) {
   cart.splice(cart.indexOf(item), 1);
   saveCart();
@@ -108,7 +108,7 @@ function changeQty(item, delta) {
   saveCart();
 }
 
-// ---------- mini cart drawer ----------
+
 let drawerTimer = null;
 function renderDrawer() {
   const box = $('drawerItems');
@@ -172,7 +172,7 @@ function closeDrawer() {
   $('scrim').classList.remove('show');
   Fx.layers = Fx.layers.filter((fn) => fn !== closeDrawer);
 }
-// it closes by itself after a few seconds, unless the mouse is over it
+
 function restartDrawerTimer() {
   clearTimeout(drawerTimer);
   drawerTimer = setTimeout(closeDrawer, 7000);
@@ -186,7 +186,7 @@ $('drawerCheckout').onclick = () => {
   showView('cart');
 };
 
-// ---------- cart page ----------
+
 function makeCartRow(item) {
   const product = findProduct(item.productId);
   const row = make('div', 'cart-row');
@@ -201,7 +201,7 @@ function makeCartRow(item) {
   row.querySelector('.line').textContent = formatMoney(item.unit * item.qty);
   row.querySelector('.line').dataset.val = item.unit * item.qty;
 
-  // quantity buttons update this row in place (number pops, line total counts) then ask the server for new totals
+
   const [minus, plus] = row.querySelectorAll('.qty button');
   const update = (delta) => {
     const before = item.qty;
@@ -232,7 +232,7 @@ function makeCartRow(item) {
   return row;
 }
 
-// Fill the name/address fields from the logged-in user (only when they are still empty)
+
 function prefillCheckout() {
   if (!currentUser) return;
   if (!$('customerName').value) $('customerName').value = currentUser.name;
@@ -263,7 +263,7 @@ function renderCart() {
   scheduleQuote(0);
 }
 
-// ---------- server prices (quote) ----------
+
 function scheduleQuote(delay) {
   clearTimeout(quoteTimer);
   quoteTimer = setTimeout(refreshQuote, delay === undefined ? 250 : delay);
@@ -284,7 +284,7 @@ async function refreshQuote() {
     renderSummary();
   } catch (err) {
     if (couponCode) {
-      // most likely the coupon stopped being valid: drop it and try again without it
+
       couponCode = '';
       localStorage.removeItem('cartCoupon');
       setCouponMessage(err.message, false);
@@ -308,7 +308,7 @@ function renderSummary() {
   Fx.countTo($('sumShip'), q.shipping, { format: (n) => (n < 0.5 ? 'Free' : formatMoney(n)) });
   Fx.countTo($('sumTotal'), q.total, { format: formatMoney });
 
-  // free delivery progress bar
+
   const paid = q.subtotal - q.discount;
   const left = q.freeDeliveryAbove - paid;
   const wasFree = $('shipBar').classList.contains('free');
@@ -318,7 +318,7 @@ function renderSummary() {
   $('shipFill').style.transform = 'scaleX(' + clamp(paid / q.freeDeliveryAbove, 0, 1).toFixed(3) + ')';
   if (left <= 0 && !wasFree && !Fx.reduced()) Fx.confettiFrom($('shipBar'), 18);
 
-  // stock problems (sold out or not enough left) are shown on the cart lines and block checkout
+
   document.querySelectorAll('.cart-row').forEach((row) => {
     const issue = q.issues.find((i) => i.productId === row.dataset.pid);
     row.classList.toggle('bad', !!issue);
@@ -328,7 +328,7 @@ function renderSummary() {
   $('toReview').title = q.issues.length ? q.issues[0].message : '';
 }
 
-// ---------- coupon ----------
+
 function setCouponMessage(text, ok) {
   $('couponMsg').className = 'message' + (ok ? ' success' : '');
   $('couponMsg').textContent = text;
@@ -344,7 +344,7 @@ function showCouponState() {
 
 $('couponApply').onclick = async () => {
   if (couponCode) {
-    // "Remove"
+
     couponCode = '';
     localStorage.removeItem('cartCoupon');
     $('couponInput').value = '';
@@ -360,7 +360,7 @@ $('couponApply').onclick = async () => {
   }
   $('couponApply').disabled = true;
   try {
-    // ask the server: is it active, not expired, under its usage limit? what is the new total?
+
     const q = await api('/api/orders/quote', { method: 'POST', body: { items: cartLines(), couponCode: code } });
     couponCode = q.couponCode;
     localStorage.setItem('cartCoupon', couponCode);
@@ -383,7 +383,7 @@ $('couponInput').onkeydown = (e) => {
   }
 };
 
-// ---------- checkout steps: Details -> Review -> Confirmed ----------
+
 function setStep(n, instant) {
   const from = ['stepDetails', 'stepReview', 'stepDone'][checkoutStep - 1];
   const to = ['stepDetails', 'stepReview', 'stepDone'][n - 1];
@@ -416,7 +416,7 @@ function setStep(n, instant) {
   window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
 }
 
-// called by showView('cart')
+
 function enterCart() {
   if (checkoutStep !== 1) setStep(1, true);
   renderCart();
@@ -443,7 +443,7 @@ liveValidate($('customerAddress'), Rules.address);
 
 async function goToReview() {
   $('toReview').disabled = true;
-  await refreshQuote(); // fresh prices and stock from the server
+  await refreshQuote();
   $('toReview').disabled = !!(lastQuote && lastQuote.issues.length);
   if (!lastQuote) return;
   if (lastQuote.issues.length) {
@@ -505,7 +505,7 @@ async function placeOrder(button) {
       order = await api('/api/orders', { method: 'POST', body: body });
     });
   } catch (err) {
-    $('reviewMsg').textContent = err.message; // for example "Only 1 left of Abyss 300"
+    $('reviewMsg').textContent = err.message;
     Fx.shake($('reviewMsg'));
     if (err.status === 409 || err.status === 404) {
       await loadCatalog();
@@ -526,7 +526,7 @@ async function placeOrder(button) {
   renderDone(order);
   setStep(3);
   setTimeout(() => Fx.confettiFrom($('stepDone').querySelector('.done-check'), 70), 500);
-  loadCatalog(); // stock changed
+  loadCatalog();
 }
 
 function renderDone(order) {

@@ -1,7 +1,7 @@
-// middleware/validators.js - express-validator rules for every route that accepts input.
-// Each export is an array of rules. The route puts it BEFORE the controller, followed by
-// the "validate" middleware that stops the request if a rule failed.
-//   .trim() / customSanitizer(cleanText) = sanitization     .isXxx() = validation
+
+
+
+
 const { body, param, query } = require('express-validator');
 const { cleanText } = require('../utils/sanitize');
 const Product = require('../models/Product');
@@ -21,11 +21,11 @@ const hex = (field, label) =>
     .matches(/^#[0-9a-fA-F]{6}$/)
     .withMessage(label + ' must be a color like #1c2541');
 
-// ---------- id in the URL ----------
-// ids are 24 hex characters (same shape as a MongoDB ObjectId, see db/index.js)
+
+
 const idParam = [param('id').isMongoId().withMessage('Invalid id')];
 
-// ---------- auth ----------
+
 const signupRules = [
   text('name', 'Name', 2, 60),
   body('email')
@@ -62,7 +62,7 @@ const profileRules = [
     .withMessage('Address is too long'),
 ];
 
-// ---------- products ----------
+
 const optionRules = (group) => [
   body('options.' + group)
     .isArray({ min: 1, max: 6 })
@@ -116,7 +116,7 @@ const stockRules = [
   body('stock').isInt({ min: 0, max: 100000 }).withMessage('Stock must be a whole number (0 or more)').toInt(),
 ];
 
-// GET /api/products?category=&minPrice=&maxPrice=&sort=&page=&limit=&q=
+
 const productQueryRules = [
   query('page').optional().isInt({ min: 1 }).withMessage('page must be 1 or more').toInt(),
   query('limit').optional().isInt({ min: 1, max: 100 }).withMessage('limit must be 1-100').toInt(),
@@ -141,7 +141,7 @@ const productQueryRules = [
     .customSanitizer(cleanText)
     .isLength({ max: 50 })
     .withMessage('Search text is too long'),
-  // ids=a,b,c : used by the wishlist and recently viewed strip to load specific watches
+
   query('ids')
     .optional()
     .isString()
@@ -149,8 +149,8 @@ const productQueryRules = [
     .withMessage('ids must be a comma separated list of ids'),
 ];
 
-// ---------- orders ----------
-// The cart lines: [{ productId, qty, options: { Case, Strap } }]
+
+
 const cartItemRules = [
   body('items').isArray({ min: 1, max: 30 }).withMessage('Your cart is empty'),
   body('items.*.productId').isMongoId().withMessage('A product in your cart is invalid'),
@@ -204,13 +204,13 @@ const statusRules = [
     .withMessage('Status must be one of: ' + Order.STATUSES.join(', ')),
 ];
 
-// ---------- reviews ----------
+
 const reviewRules = [
   body('rating').isInt({ min: 1, max: 5 }).withMessage('Rating must be 1 to 5 stars').toInt(),
   text('comment', 'Comment', 3, 500),
 ];
 
-// ---------- coupons (admin) ----------
+
 const couponRules = [
   body('code')
     .isString()

@@ -1,6 +1,3 @@
-// middleware/noSqlSanitize.js - blocks NoSQL injection.
-// An attacker could send { "email": { "$ne": "" } } to trick a MongoDB-style query (NeDB uses the same operators).
-// We delete every key that starts with "$" or contains "." from body, query and params.
 function clean(value) {
   if (Array.isArray(value)) {
     value.forEach(clean);

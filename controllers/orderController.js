@@ -1,4 +1,4 @@
-// controllers/orderController.js - quote, place, list, view and update orders.
+
 const Order = require('../models/Order');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
@@ -6,7 +6,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { buildQuote } = require('../services/pricingService');
 const { placeOrder } = require('../services/orderService');
 
-// Replace each order's "user" id with { id, name, email } (the admin screens show who ordered).
+
 async function withUsers(orders) {
   const ids = [...new Set(orders.map((o) => o.user))];
   const users = await User.find({ _id: { $in: ids } });
@@ -18,7 +18,7 @@ async function withUsers(orders) {
   return orders;
 }
 
-// POST /api/orders/quote - the cart page asks "what is my total?" (nothing is saved)
+
 exports.quote = asyncHandler(async (req, res) => {
   const q = await buildQuote(req.body.items, req.body.couponCode);
   res.json({
@@ -33,13 +33,13 @@ exports.quote = asyncHandler(async (req, res) => {
   });
 });
 
-// POST /api/orders - place an order (logged-in users only)
+
 exports.create = asyncHandler(async (req, res) => {
   const order = await placeOrder(req.user, req.body);
   res.status(201).json(order);
 });
 
-// GET /api/orders - a user sees ONLY their own orders, an admin sees all of them
+
 exports.list = asyncHandler(async (req, res) => {
   const filter = req.user.role === 'admin' ? {} : { user: req.user._id };
   if (req.user.role === 'admin' && req.query.status) filter.status = String(req.query.status);
@@ -47,7 +47,7 @@ exports.list = asyncHandler(async (req, res) => {
   res.json(await withUsers(orders));
 });
 
-// GET /api/orders/:id - the owner or an admin
+
 exports.getOne = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) throw new AppError(404, 'Order not found');
@@ -58,7 +58,7 @@ exports.getOne = asyncHandler(async (req, res) => {
   res.json(withUser);
 });
 
-// PATCH /api/orders/:id/status (admin) - Placed -> Packed -> Shipped -> Delivered
+
 exports.updateStatus = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) throw new AppError(404, 'Order not found');

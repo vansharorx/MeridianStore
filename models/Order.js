@@ -1,5 +1,5 @@
-// models/Order.js - a placed order. Prices are copied into the order so that later
-// price changes in the shop do not change old orders.
+
+
 const { defineModel } = require('../db');
 
 const STATUSES = ['Placed', 'Packed', 'Shipped', 'Delivered'];
@@ -9,15 +9,15 @@ const item = {
   fields: {
     product: { type: 'id' },
     name: { type: 'string' },
-    options: { type: 'object', fields: { Case: { type: 'string' }, Strap: { type: 'string' } } }, // e.g. Steel + Leather
+    options: { type: 'object', fields: { Case: { type: 'string' }, Strap: { type: 'string' } } },
     qty: { type: 'number' },
-    price: { type: 'number' }, // price of ONE watch with the chosen options
+    price: { type: 'number' },
   },
 };
 
 module.exports = defineModel('orders', {
   fields: {
-    orderNumber: { type: 'string', required: true }, // e.g. MER-20261114-K7Q2ZP
+    orderNumber: { type: 'string', required: true },
     user: { type: 'id', required: true },
     customer: {
       type: 'object',

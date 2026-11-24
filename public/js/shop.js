@@ -1,13 +1,13 @@
-// shop.js - the catalog, product cards, filters + pagination (done by the backend), live search
-// suggestions, quick view, wishlist and the recently viewed strip.
 
-let catalog = []; // ALL watches (for tiles, banners, cart, compare, order thumbnails)
+
+
+let catalog = [];
 let wish = JSON.parse(localStorage.getItem('wish') || '[]');
 let recent = JSON.parse(localStorage.getItem('recent') || '[]');
 let priceBounds = { min: 0, max: 0 };
-let shopSeq = 0; // numbers each load so an old (slow) answer cannot overwrite a newer one
+let shopSeq = 0;
 
-// what the filter bar currently asks for
+
 const shop = { q: '', category: '', sort: '', minPrice: null, maxPrice: null, page: 1, limit: 4, wishOnly: false };
 
 const HEART =
@@ -17,7 +17,7 @@ function findProduct(id) {
   return catalog.find((p) => p.id === id);
 }
 
-// ---------------------------------------------------------------- catalog
+
 async function loadCatalog() {
   const data = await api('/api/products?limit=100');
   catalog = data.products;
@@ -38,7 +38,7 @@ function renderArrivals() {
   );
 }
 
-// categories for the select + price range for the slider
+
 async function loadMeta() {
   const meta = await api('/api/products/meta');
   $('categorySelect').innerHTML = '<option value="">All categories</option>';
@@ -51,7 +51,7 @@ async function loadMeta() {
   resetPriceSlider();
 }
 
-// V2 "loadCategories": craft icons, collection tiles, banners and the hero watch
+
 async function initCatalog() {
   document.querySelectorAll('.orb').forEach((orb) => (orb.innerHTML = craftIcon(orb.dataset.icon)));
   await Promise.all([loadCatalog(), loadMeta()]);
@@ -74,7 +74,7 @@ async function initCatalog() {
   }
 }
 
-// ---------------------------------------------------------------- wishlist
+
 function saveWish() {
   localStorage.setItem('wish', JSON.stringify(wish));
   $('wishCount').textContent = wish.length;
@@ -85,14 +85,14 @@ function toggleWish(id, button) {
   if (at >= 0) wish.splice(at, 1);
   else wish.push(id);
   button.classList.toggle('on', at < 0);
-  if (at < 0) Fx.burst(button); // little particles fly out
+  if (at < 0) Fx.burst(button);
   toast(at < 0 ? 'Saved to wishlist' : 'Removed from wishlist', at < 0 ? 'success' : '');
   saveWish();
   document.querySelectorAll('.heart[data-id="' + id + '"]').forEach((h) => h.classList.toggle('on', at < 0));
   if (shop.wishOnly && currentView === 'shop') loadShop();
 }
 
-// ---------------------------------------------------------------- cards
+
 function makeCard(product, index) {
   const sale = product.compareAt > product.price;
   const tag = product.badge || (sale ? 'Sale' : '');
@@ -146,7 +146,7 @@ function fillGrid(id, list) {
   watchReveals();
 }
 
-// ---------------------------------------------------------------- shop page (filters + pages)
+
 function isPlainShop() {
   return !shop.q && !shop.category && !shop.sort && !shop.wishOnly && shop.minPrice === null && shop.maxPrice === null;
 }
@@ -174,14 +174,14 @@ async function loadShop() {
   $('classicsTitle').textContent = shop.wishOnly ? 'Your Wishlist' : plain ? 'Explore Our Classics' : 'Results';
   $('shopError').hidden = true;
   $('noResults').hidden = true;
-  grid.style.minHeight = grid.offsetHeight + 'px'; // keep the height while cards change: no layout jump
+  grid.style.minHeight = grid.offsetHeight + 'px';
 
-  // start asking the server right away, and let the old cards fade out at the same time
+
   const request =
     shop.wishOnly && wish.length === 0
       ? Promise.resolve({ products: [], total: 0, pages: 1, page: 1 })
       : api(shopQuery());
-  request.catch(() => {}); // the real error is handled below
+  request.catch(() => {});
   if (first) Fx.skeletons(grid, shop.limit);
   else await Fx.leaveCards(grid);
   const timer = setTimeout(() => {
@@ -205,7 +205,7 @@ async function loadShop() {
     return;
   }
   clearTimeout(timer);
-  if (seq !== shopSeq) return; // a newer request replaced this one
+  if (seq !== shopSeq) return;
 
   if (data.page > data.pages) {
     shop.page = data.pages;
@@ -226,7 +226,7 @@ async function loadShop() {
   updateHeader();
 }
 
-// "Page 1 of 3" with Previous / numbers / Next
+
 function renderPager(page, pages) {
   const box = $('pager');
   box.innerHTML = '';
@@ -250,7 +250,7 @@ function renderPager(page, pages) {
   box.append(make('span', 'muted small pinfo', 'Page ' + page + ' of ' + pages));
 }
 
-// ---- filter controls
+
 function reloadFromStart() {
   shop.page = 1;
   loadShop();
@@ -266,7 +266,7 @@ $('sortSelect').onchange = () => {
 };
 $('resetFilters').onclick = () => resetShopFilters(true);
 
-// the search box waits until you stop typing (debounce), then asks the server
+
 let searchTimer = null;
 $('searchInput').oninput = () => {
   clearTimeout(searchTimer);
@@ -278,7 +278,7 @@ $('searchInput').oninput = () => {
   }, 300);
 };
 
-// price slider: two range inputs
+
 function resetPriceSlider() {
   $('minPrice').value = priceBounds.min;
   $('maxPrice').value = priceBounds.max;
@@ -328,14 +328,14 @@ function resetShopFilters(reload) {
   if (reload) loadShop();
 }
 
-// ---------------------------------------------------------------- live search suggestions
+
 let suggestIndex = -1;
 let suggestSeq = 0;
 async function loadSuggestions(text) {
   const seq = ++suggestSeq;
   if (text.length < 2) return closeSuggestions();
   try {
-    const data = await api('/api/products?limit=5&q=' + encodeURIComponent(text)); // the backend search endpoint
+    const data = await api('/api/products?limit=5&q=' + encodeURIComponent(text));
     if (seq !== suggestSeq) return;
     const box = $('suggest');
     box.innerHTML = '';
@@ -385,8 +385,8 @@ $('searchInput').onkeydown = (e) => {
   }
 };
 
-// ---------------------------------------------------------------- option picker (product page + quick view)
-// Draws "Case: Steel" swatches and "Strap" chips. Clicking one updates "selected" and calls onPick.
+
+
 function buildOptionPicker(box, product, selected, onPick) {
   box.innerHTML = '';
   for (const group in product.options) {
@@ -412,7 +412,7 @@ function buildOptionPicker(box, product, selected, onPick) {
   }
 }
 
-// The picture of a watch inside a stage: float (idle bobbing) > rot (drag rotation) > svg
+
 function stageMarkup(product, selected, view, mode) {
   return (
     '<div class="float"><div class="rot' +
@@ -423,9 +423,9 @@ function stageMarkup(product, selected, view, mode) {
   );
 }
 
-// Change one option on a stage that is already on screen:
-//  - Case colour: only a CSS variable changes, so the colour fades smoothly (fill transition)
-//  - Strap: the new strap picture fades in over the old one (cross-fade)
+
+
+
 function applyOptionToStage(stage, product, selected, group, option, view) {
   const rot = stage.querySelector('.rot');
   if (!rot) return;
@@ -451,7 +451,7 @@ function applyOptionToStage(stage, product, selected, group, option, view) {
   }, 520);
 }
 
-// ---------------------------------------------------------------- quick view modal
+
 let qvProduct = null,
   qvSelected = {};
 function openQuickView(product) {
@@ -488,7 +488,7 @@ $('qvMore').onclick = () => {
   openProduct(qvProduct);
 };
 
-// ---------------------------------------------------------------- recently viewed
+
 function pushRecent(id) {
   recent = [id, ...recent.filter((x) => x !== id)].slice(0, 7);
   localStorage.setItem('recent', JSON.stringify(recent));
@@ -512,5 +512,5 @@ function renderRecent(box, excludeId) {
     row.append(b);
   });
   box.classList.remove('in');
-  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('in'))); // slides in
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('in')));
 }

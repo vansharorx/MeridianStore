@@ -1,8 +1,8 @@
-// auth.js - signup, login, logout, the navbar user menu and "please log in" guards.
-// The JWT token is kept in localStorage; api() in utils.js sends it with every request.
+
+
 
 let currentUser = null;
-let afterLogin = null; // what to do after a successful login (e.g. continue checkout)
+let afterLogin = null;
 
 function setSession(token, user) {
   localStorage.setItem('meridian_token', token);
@@ -16,7 +16,7 @@ function clearSession() {
   updateNavUser();
 }
 
-// api() calls this when the server says 401 for a logged-in user
+
 function handleExpiredSession() {
   if (!currentUser) return;
   clearSession();
@@ -24,7 +24,7 @@ function handleExpiredSession() {
   if (['orders', 'admin'].includes(currentView)) showView('shop');
 }
 
-// On page load: if a token is saved, ask the server who we are
+
 async function loadSession() {
   if (!localStorage.getItem('meridian_token')) return;
   try {
@@ -36,18 +36,18 @@ async function loadSession() {
   updateNavUser();
 }
 
-// Navbar: shows the user's first name, admin link only for admins
+
 function updateNavUser() {
   const name = currentUser ? currentUser.name.split(' ')[0] : 'Login';
   $('navUserName').textContent = currentUser ? 'Hi, ' + name : 'Login';
   $('menuAdmin').hidden = !(currentUser && currentUser.role === 'admin');
   $('navUser').classList.toggle('in', !!currentUser);
   if (!currentUser) closeUserMenu();
-  // checkout is pre-filled with the saved name and address
+
   if (typeof prefillCheckout === 'function') prefillCheckout();
 }
 
-// ---------- user dropdown ----------
+
 function closeUserMenu() {
   $('userMenu').classList.remove('open');
   $('navUser').setAttribute('aria-expanded', 'false');
@@ -85,33 +85,33 @@ async function logout() {
   try {
     await api('/api/auth/logout', { method: 'POST' });
   } catch (err) {
-    /* the token is deleted anyway */
+
   }
   clearSession();
   toast('You are logged out');
   if (['orders', 'admin'].includes(currentView)) showView('shop');
 }
 
-// Ask for a login before something that needs it. Returns true if already logged in.
+
 function requireLogin(callback) {
   if (currentUser) return true;
   openAuth('login', callback);
   return false;
 }
 
-// ---------- the login / signup modal ----------
+
 function openAuth(mode, callback) {
   afterLogin = callback || null;
   flipAuth(mode, true);
   Fx.openModal($('authModal'), mode === 'signup' ? '#signupName' : '#loginEmail');
 }
 
-// Flip between the two forms (3D flip, CSS in animations.css)
+
 function flipAuth(mode, instant) {
   const flip = $('authFlip');
   if (instant) flip.classList.add('no-anim');
   flip.classList.toggle('signup', mode === 'signup');
-  $('loginForm').inert = mode === 'signup'; // the hidden face cannot be tabbed into
+  $('loginForm').inert = mode === 'signup';
   $('signupForm').inert = mode !== 'signup';
   if (instant) {
     void flip.offsetWidth;
@@ -120,14 +120,14 @@ function flipAuth(mode, instant) {
 }
 document.querySelectorAll('[data-flip]').forEach((b) => (b.onclick = () => flipAuth(b.dataset.flip)));
 
-// client side validation
+
 liveValidate($('loginEmail'), Rules.email);
 liveValidate($('loginPassword'), Rules.loginPassword);
 liveValidate($('signupName'), Rules.name);
 liveValidate($('signupEmail'), Rules.email);
 liveValidate($('signupPassword'), Rules.password);
 
-// Both forms use this: send the data, save the session, close the modal
+
 async function submitAuth(form, url, body) {
   const button = form.querySelector('button[type="submit"]');
   formMessage(form, '');
@@ -150,7 +150,7 @@ async function submitAuth(form, url, body) {
       setTimeout(next, 350);
     }
   } catch (err) {
-    formMessage(form, err.message); // for example "Invalid email or password"
+    formMessage(form, err.message);
   }
 }
 

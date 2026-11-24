@@ -173,7 +173,7 @@ nav i.bump,
   box-shadow: 0 12px 26px rgba(255, 255, 255, 0.25);
 }
 
-/* Grid and cards */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -312,7 +312,7 @@ textarea:focus {
   filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.25));
 }
 
-/* Tiles, craft */
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -381,7 +381,7 @@ textarea:focus {
   margin: 0 auto;
 }
 
-/* Buttons */
+
 .btn-primary,
 .btn-outline {
   display: block;
@@ -470,7 +470,7 @@ textarea:focus {
   flex-wrap: wrap;
 }
 
-/* Product page */
+
 .crumbs {
   font-size: 0.85rem;
   color: var(--muted);
@@ -632,7 +632,7 @@ details p {
   opacity: 0.6;
 }
 
-/* Cart */
+
 .cart-row {
   display: grid;
   grid-template-columns: 84px 1fr auto auto auto;
@@ -680,7 +680,7 @@ form.checkout-form {
   color: var(--muted);
 }
 
-/* Footer */
+
 footer {
   margin-top: 90px;
   background: var(--soft);
@@ -764,7 +764,7 @@ footer {
   transform: translate(-50%, 0);
 }
 
-/* Motion */
+
 section:not([hidden]) {
   animation: fadeIn 0.5s both;
 }
@@ -832,7 +832,7 @@ section:not([hidden]) {
 
 .second-hand {
   transform-origin: 100px 150px;
-  animation: secSweep 60s linear infinite; /* V3: starts at the real second (see watch.js) */
+  animation: secSweep 60s linear infinite;
 }
 
 @keyframes secSweep {
@@ -976,7 +976,7 @@ section:not([hidden]) {
   }
 }
 
-/* ===== Hero + header like the reference ===== */
+
 body {
   font-family: 'Jost', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
@@ -1122,7 +1122,7 @@ body.solid header nav i {
   }
 }
 
-/* Banner watches: whole watch visible, tilted, strap runs off the banner edge */
+
 .banner span {
   width: 210px;
   height: 315px;
@@ -1143,7 +1143,7 @@ body.solid header nav i {
   }
 }
 
-/* ===== Hero v3: same proportions as the reference banner (1920 x 900) ===== */
+
 @media (min-width: 901px) {
   header {
     background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.2));
@@ -1157,7 +1157,7 @@ body.solid header nav i {
   }
 }
 
-/* ===== Scroll story hero ===== */
+
 .story {
   position: relative;
   height: 560vh;
@@ -1424,7 +1424,7 @@ body.solid header nav i {
   }
 }
 
-/* Craftsmanship icons: all three move */
+
 .orb {
   position: relative;
   display: block;
@@ -1488,7 +1488,7 @@ body.solid header nav i {
     inset 0 8px 18px rgba(0, 0, 0, 0.18);
 }
 
-/* ===== More motion ===== */
+
 #loader {
   position: fixed;
   inset: 0;
@@ -1721,7 +1721,6 @@ header.hide {
   }
 }
 
-/* Clock-hand cursor (the normal cursor is hidden on mouse devices) */
 #cursor {
   position: fixed;
   left: 0;

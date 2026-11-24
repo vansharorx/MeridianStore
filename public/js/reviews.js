@@ -1,5 +1,5 @@
-// reviews.js - the "Reviews & ratings" section of the product page:
-// average rating, list of reviews and the form (logged-in users, one review per watch).
+
+
 
 let reviewData = { reviews: [], ratingAvg: 0, ratingCount: 0 };
 let reviewProductId = null;
@@ -11,7 +11,7 @@ async function loadReviews(product) {
   $('reviewFormBox').innerHTML = '';
   try {
     const data = await api('/api/products/' + product.id + '/reviews');
-    if (reviewProductId !== product.id) return; // the person already opened another watch
+    if (reviewProductId !== product.id) return;
     reviewData = data;
     renderReviewSummary();
     renderReviewForm();
@@ -23,7 +23,7 @@ async function loadReviews(product) {
   }
 }
 
-// average + a bar for each star count
+
 function renderReviewSummary() {
   const box = $('reviewSummary');
   const count = reviewData.ratingCount;
@@ -34,7 +34,7 @@ function renderReviewSummary() {
     bars += `<div class="bar-row"><span>${star}★</span><div class="bar"><i style="--w:${share.toFixed(3)}"></i></div><span class="muted">${n}</span></div>`;
   }
   box.innerHTML = `<div class="big-rating"><b>${count ? reviewData.ratingAvg.toFixed(1) : '–'}</b>${starsHtml(reviewData.ratingAvg)}<span class="muted small">${count} ${count === 1 ? 'review' : 'reviews'}</span></div>${bars}`;
-  requestAnimationFrame(() => box.classList.add('in')); // the bars grow (CSS)
+  requestAnimationFrame(() => box.classList.add('in'));
 }
 
 function renderReviewList(slideFirst) {
@@ -50,7 +50,7 @@ function renderReviewList(slideFirst) {
     item.querySelector('b').textContent = review.userName;
     item.querySelector('.muted').textContent = formatDate(review.createdAt);
     item.querySelector('p').textContent = review.comment;
-    if (slideFirst && i === 0) item.classList.add('slide-in'); // the new review slides in
+    if (slideFirst && i === 0) item.classList.add('slide-in');
     if (currentUser && (currentUser.role === 'admin' || currentUser.id === review.user)) {
       const del = make('button', 'link-del', 'Delete');
       del.onclick = () => deleteReview(review);
@@ -60,7 +60,7 @@ function renderReviewList(slideFirst) {
   });
 }
 
-// the form: interactive stars + comment
+
 function renderReviewForm() {
   const box = $('reviewFormBox');
   box.innerHTML = '';
@@ -85,7 +85,7 @@ function renderReviewForm() {
   const form = box.querySelector('form');
   const stars = form.querySelector('.star-input');
   let rating = 0;
-  // five buttons: hovering fills the stars up to the hovered one, clicking keeps the choice
+
   for (let n = 1; n <= 5; n++) {
     const star = make('button', 'star', '★');
     star.type = 'button';
@@ -131,7 +131,7 @@ function renderReviewForm() {
       renderReviewList(true);
       toast('Thanks for your review!', 'success');
     } catch (err) {
-      $('reviewError').textContent = err.message; // e.g. "You have already reviewed this watch"
+      $('reviewError').textContent = err.message;
       Fx.shake($('reviewError'));
     }
   };
@@ -153,7 +153,7 @@ async function deleteReview(review) {
   }
 }
 
-// keep the cached product and the rating on the page in sync
+
 function applyRatingToProduct(id, summary) {
   const product = findProduct(id);
   if (product) {

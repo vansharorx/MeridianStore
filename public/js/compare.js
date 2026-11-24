@@ -1,4 +1,4 @@
-// compare.js - pick 2-3 watches, see them in a floating tray, then in a side-by-side table.
+
 
 let compareIds = JSON.parse(localStorage.getItem('compare') || '[]');
 const MAX_COMPARE = 3;
@@ -7,7 +7,7 @@ function saveCompare() {
   localStorage.setItem('compare', JSON.stringify(compareIds));
 }
 
-// Add or remove a watch. "fromEl" is the card/stage whose watch should fly into the tray.
+
 function toggleCompare(product, fromEl) {
   const at = compareIds.indexOf(product.id);
   if (at >= 0) {
@@ -22,7 +22,7 @@ function toggleCompare(product, fromEl) {
   syncCompareButtons();
 }
 
-// every "compare" button on the page shows whether its watch is selected
+
 function syncCompareButtons() {
   document.querySelectorAll('.cmp').forEach((b) => b.classList.toggle('on', compareIds.includes(b.dataset.id)));
   if (typeof currentProduct !== 'undefined' && currentProduct) {
@@ -61,7 +61,7 @@ $('trayClear').onclick = () => {
 $('compareBack').onclick = () => goHome();
 $('compareButton').onclick = () => toggleCompare(currentProduct, $('productStage'));
 
-// ---------- the comparison table ----------
+
 function renderCompare() {
   const box = $('compareBody');
   const items = compareIds.map(findProduct).filter(Boolean);
@@ -74,7 +74,7 @@ function renderCompare() {
   const lowest = Math.min(...items.map((p) => p.price));
   const bestRating = Math.max(...items.map((p) => p.ratingAvg));
 
-  // each row: [label, function that returns the cell html, is this the best value?]
+
   const rows = [
     ['Price from', (p) => '<b>' + formatMoney(p.price) + '</b>', (p) => p.price === lowest],
     ['Category', (p) => esc(p.category)],
@@ -138,7 +138,7 @@ function renderCompare() {
   );
 }
 
-// escape text before putting it into innerHTML (names can come from the admin form)
+
 function esc(text) {
   return String(text).replace(
     /[&<>"']/g,

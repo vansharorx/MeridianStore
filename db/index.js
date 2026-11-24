@@ -1,22 +1,10 @@
-// db/index.js - the tiny embedded database layer (NeDB). Nothing to install, nothing to start:
-// every collection is one plain-text file inside the "storage" folder of the project.
-//
-// NeDB speaks MongoDB-style queries ($gte, $in, $or, $inc ...), so the code that uses it looks
-// like MongoDB code. This file adds the few things NeDB does not do by itself:
-//   - a schema per model (defaults, trimming, required fields, min/max, enum, match)
-//   - 24-character ids that grow over time (same shape as MongoDB ObjectIds)
-//   - unique indexes that report a "duplicate" error with code 11000
-//   - toJSON that renames _id to id and hides internal fields (like the password hash)
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const Datastore = require('@seald-io/nedb');
 
-const models = []; // every defined model, so connect() can open all collections
+const models = [];
 
-// ---------------------------------------------------------------- ids
-// 4 bytes time + 5 random bytes (per process) + 3 bytes counter = 24 hex characters.
-// Because the time comes first, newer ids sort after older ones.
 const processRandom = crypto.randomBytes(5).toString('hex');
 let counter = crypto.randomBytes(3).readUIntBE(0, 3);
 function newId() {
@@ -27,19 +15,17 @@ function newId() {
   return time + processRandom + counter.toString(16).padStart(6, '0');
 }
 
-// ---------------------------------------------------------------- validation
 class ValidationError extends Error {
   constructor(errors) {
     super('Validation failed');
     this.name = 'ValidationError';
     this.status = 400;
-    this.errors = errors; // { fieldPath: { message } }
+    this.errors = errors;
   }
 }
 
 const has = (v) => v !== undefined && v !== null;
 
-// Clean one value according to its field spec. Problems are collected in "errors".
 function cleanValue(spec, value, at, errors) {
   const fail = (message) => {
     errors[at] = { message };
@@ -57,7 +43,7 @@ function cleanValue(spec, value, at, errors) {
 
   if (!has(value) || (value === '' && spec.required)) {
     if (spec.required) fail((spec.label || at) + ' is required');
-    return value; // optional and empty: stays undefined / null / ''
+    return value;
   }
 
   switch (spec.type) {
@@ -104,7 +90,6 @@ function cleanValue(spec, value, at, errors) {
   }
 }
 
-// Keep ONLY the fields named in the schema (so nobody can sneak in extra fields).
 function cleanObject(fields, input, prefix, errors) {
   const out = {};
   for (const [key, spec] of Object.entries(fields)) {
@@ -114,18 +99,16 @@ function cleanObject(fields, input, prefix, errors) {
   return out;
 }
 
-// ---------------------------------------------------------------- model
 function defineModel(name, def) {
   const model = {
     name,
     fields: def.fields,
-    unique: def.unique || [], // single-field unique indexes
-    hidden: def.hidden || [], // fields that never leave the server in JSON
+    unique: def.unique || [],
+    hidden: def.hidden || [],
     ds: null,
   };
 
-  // Turn a raw database record into the object the rest of the app uses
-  // (the same record with a toJSON that renames _id and hides secrets).
+
   function wrap(raw) {
     if (!raw) return null;
     Object.defineProperty(raw, 'toJSON', {
@@ -144,14 +127,12 @@ function defineModel(name, def) {
     return model.ds;
   };
 
-  // NeDB reports a duplicate with errorType "uniqueViolated": give it the MongoDB code 11000
-  // so the rest of the app can treat "already exists" the same way everywhere.
+
   const rethrow = (err) => {
     if (err && err.errorType === 'uniqueViolated') err.code = 11000;
     throw err;
   };
 
-  // Apply defaults + validation. Throws ValidationError (-> HTTP 400).
   function prepare(data) {
     const errors = {};
     const clean = cleanObject(model.fields, data, '', errors);
@@ -160,7 +141,6 @@ function defineModel(name, def) {
     return clean;
   }
 
-  // ----- reading
   model.find = async (filter = {}, opts = {}) => {
     let cursor = store().findAsync(filter);
     if (opts.sort) cursor = cursor.sort(opts.sort);
@@ -176,7 +156,6 @@ function defineModel(name, def) {
   model.count = (filter = {}) => store().countAsync(filter);
   model.distinct = async (field) => [...new Set((await model.find()).map((d) => d[field]))];
 
-  // ----- writing
   model.create = async (data) => {
     const clean = prepare(data);
     if (def.beforeCreate) await def.beforeCreate(clean);
@@ -189,13 +168,10 @@ function defineModel(name, def) {
   };
   model.createMany = async (list) => {
     const out = [];
-    for (const data of list) out.push(await model.create(data)); // one by one: keeps the order
+    for (const data of list) out.push(await model.create(data));
     return out;
   };
 
-  // Change fields of ONE record. Plain fields are set, { $inc: { field: n } } adds to a number.
-  // NeDB runs each update as one uninterrupted step, so "stock >= qty then $inc" is safe.
-  // Returns the updated record, or null when no record matched the filter.
   model.findOneAndUpdate = async (filter, changes) => {
     const { $inc, ...plain } = changes;
     const update = {};
@@ -210,7 +186,6 @@ function defineModel(name, def) {
   };
   model.updateOne = async (filter, changes) => Boolean(await model.findOneAndUpdate(filter, changes));
 
-  // Like save() on a loaded record: merge the changes, run the full validation again, store it.
   model.findByIdAndUpdate = async (id, changes) => {
     const current = await model.findById(id);
     if (!current) return null;
@@ -233,7 +208,6 @@ function defineModel(name, def) {
     return doc;
   };
 
-  // Called by connect(): open the file and create the unique indexes.
   model.open = async (dir) => {
     model.ds = new Datastore(dir ? { filename: path.join(dir, name + '.db') } : { inMemoryOnly: true });
     await model.ds.loadDatabaseAsync();
@@ -245,8 +219,6 @@ function defineModel(name, def) {
   return model;
 }
 
-// ---------------------------------------------------------------- connection
-// dir = folder for the database files, or ':memory:' for a throw-away in-memory database (tests).
 async function connect(dir) {
   const memory = dir === ':memory:';
   if (!memory) fs.mkdirSync(dir, { recursive: true });

@@ -1,9 +1,6 @@
-// config/db.js - opens the embedded NeDB database (one file per collection in the storage folder).
-// There is no database server to install or start: the files are created automatically.
 const { connect } = require('../db');
 const { DB_DIR } = require('./env');
 
-// Every model must be loaded BEFORE connect(), so that its collection gets opened.
 require('../models/User');
 require('../models/Product');
 require('../models/Order');
