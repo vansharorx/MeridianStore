@@ -1,23 +1,14 @@
 const app = require('./app');
-const connectDB = require('./config/db');
+const init = require('./config/init');
 const { PORT } = require('./config/env');
 
 async function start() {
   try {
-    await connectDB();
+    await init();
   } catch (err) {
     console.error('Could not open the database:', err.message);
     console.error('Check that the "storage" folder is writable (or set DB_DIR in .env).');
     process.exit(1);
-  }
-
-  if (process.env.AUTO_SEED !== 'false') {
-    const Product = require('./models/Product');
-    const User = require('./models/User');
-    if ((await Product.count()) === 0 && (await User.count()) === 0) {
-      await require('./seed/seed')();
-      console.log('First run: demo data loaded (admin@meridian.com / Admin@123)');
-    }
   }
 
   const server = app.listen(PORT, () => console.log('Meridian store running at http://localhost:' + PORT));

@@ -14,7 +14,9 @@ module.exports = {
     ? process.env.DB_DIR === ':memory:'
       ? ':memory:'
       : path.resolve(process.env.DB_DIR)
-    : path.join(__dirname, '..', 'storage'),
+    : process.env.VERCEL
+      ? '/tmp/storage'
+      : path.join(__dirname, '..', 'storage'),
   JWT_SECRET: process.env.JWT_SECRET || 'cha_rijdi_ni_kalhi_vich_rijdea_dode_thok_ke_shkini_lava_khade_kara_bode',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   FREE_DELIVERY_ABOVE: Number(process.env.FREE_DELIVERY_ABOVE) || 5000,

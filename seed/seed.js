@@ -13,7 +13,7 @@ async function upsertUser(name, email, password, role, address) {
 }
 
 async function runSeed() {
-  const oldProducts = require(path.join('..', 'data', 'products.json'));
+  const oldProducts = require('../data/products.json');
   await Product.deleteMany({});
   const products = [];
   for (const p of oldProducts) {
